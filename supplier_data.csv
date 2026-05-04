@@ -1,0 +1,11 @@
+supplier_id,supplier_name,category,on_time_delivery_pct,defect_rate_pct,lead_time_days,spend_volume_usd,esg_score,recent_news_or_events,base_score
+SUP_001,Alpha Components Inc.,Logistics,90.62,2.36,16,3195513,90,Normal operations; minor port delays.,72.37
+SUP_002,Beta Logix LLC,Packaging,92.87,1.75,50,1865689,94,Labor shortages in logistics; 2-day delivery lag.,64.9
+SUP_003,Gamma Tech Solutions,Plastics,78.43,3.13,20,468148,58,Excellent ESG audit score.,63.98
+SUP_004,Delta Manufacturing,Packaging,98.37,1.1,34,2225665,56,Weather disruption in shipping lane; potential delays.,73.85
+SUP_005,Epsilon Global Logistics,Packaging,95.48,1.76,22,3145683,60,Component shortages reported in upstream supply.,74.31
+SUP_006,Zeta Fasteners,Metals,82.46,2.08,52,3797723,58,Consistent and reliable performance.,59.14
+SUP_007,Theta Steel Works,Plastics,81.82,2.46,31,3403758,83,Steel tariff implementation may increase prices.,64.05
+SUP_008,Iota Rubber Co.,Plastics,81.85,3.88,17,4456518,72,Batch quality defect identified; 100% replacement completed.,64.0
+SUP_009,Kappa Assembly,Plastics,84.39,1.36,38,3069995,80,Cost-reduction program introduced; early results positive.,66.28
+SUP_010,Lambda Micro,Packaging,89.02,2.71,27,2270928,88,"New facility opening, expected to double capacity.",67.38
