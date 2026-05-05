@@ -5,7 +5,7 @@ import json
 
 # 1. Page Configuration
 st.set_page_config(page_title="Supply Chain Agentic System", layout="wide")
-st.title("T-Mobile Supply Chain Demo: Supplier Scoring Agent")
+st.title("Supply Chain Demo: Supplier Scoring Agent")
 
 # 2. Load the Data
 @st.cache_data
@@ -16,7 +16,7 @@ df = load_data()
 
 # 3. Model Selection Dropdown
 model_options = {
-    "LM Studio (Llama 3 - Port 1234)": "http://localhost:1234/v1/chat/completions",
+    "LM Studio (Mistral - Port 1234)": "http://localhost:1234/v1/chat/completions",
     "Ollama (Llama 3 - Port 11434)": "http://localhost:11434/api/generate"
 }
 
