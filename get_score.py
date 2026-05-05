@@ -1,7 +1,11 @@
+#  & "C:\Users\onyxs\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe" -m pip install plotly  
+
 import streamlit as st
 import pandas as pd
 import requests
 import json
+import re
+import plotly.graph_objects as go
 
 # 1. Page Configuration
 st.set_page_config(page_title="Supply Chain Agentic System", layout="wide")
@@ -88,7 +92,7 @@ Respond in JSON format with keys "adjusted_score" and "justification".
         return {"adjusted_score": performance_score, "justification": f"Connection Error: {e}"}
     
 # 5. Dashboard Layout (Tabs)
-tab1, tab2 = st.tabs(["Single Supplier Analysis", "Comparison & Trends"])
+tab1, tab2, tab3 = st.tabs(["Single Supplier Analysis", "Comparison & Trends", "Category Comparison"])
 
 # --- Tab 1: Single Supplier Analysis ---
 with tab1:
@@ -135,3 +139,55 @@ with tab2:
     
     # Plotly or simple Streamlit charts comparing performance
     st.bar_chart(df.set_index('supplier_name')['base_score'])
+
+# --- TAB 3: Category Comparison (Radar) ---
+with tab3:
+    st.subheader("Multi-Vendor Category Comparison")
+    
+    selected_cat = st.selectbox("Select Category", df["category"].unique(), key="category_select")
+    cat_df = df[df["category"] == selected_cat]
+    
+    if not cat_df.empty:
+        # Create a display copy to normalize defect rates (e.g., defect_score = 100 - (pct * 10))
+        plot_df = cat_df.copy()
+        plot_df['defect_score'] = plot_df['defect_rate_pct'].apply(lambda x: max(0.0, 100.0 - (x * 10.0)))
+        
+        categories = ['On-Time Delivery (%)', 'Defect Rate Score (Inv)', 'Base Score', 'ESG Score']
+        fig = go.Figure()
+        
+        for _, row in plot_df.iterrows():
+            fig.add_trace(go.Scatterpolar(
+                r=[
+                    row['on_time_delivery_pct'],
+                    row['defect_score'],
+                    row['base_score'],
+                    row['esg_score']
+                ],
+                theta=categories,
+                fill='toself',
+                fillcolor='rgba(0, 110, 255, 0.1)', # Adds a transparent tint
+                name=row['supplier_name'],
+                hovertemplate=(
+                    "<b>%{fullData.name}</b><br>"
+                    "On-Time: %{r[0]}%<br>"
+                    "Defect Rate: " + str(row['defect_rate_pct']) + "%<br>"
+                    "Base Score: %{r[2]}<br>"
+                    "ESG Score: %{r[3]}<br>"
+                    "<extra></extra>"
+                )
+            ))
+            
+        fig.update_layout(
+            polar=dict(
+                radialaxis=dict(
+                    visible=True,
+                    range=[0, 100]
+                )
+            ),
+            showlegend=True,
+            title=f"Performance Footprint for Category: {selected_cat}",
+            height=500
+        )
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.warning("No suppliers match this category.")
