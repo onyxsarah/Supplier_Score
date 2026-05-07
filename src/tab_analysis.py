@@ -1,9 +1,9 @@
 import streamlit as st
 from src.utils import get_llm_score
 
-def render_analysis_tab(df, selected_model_url):    
-    st.sidebar.header("Supplier Selection")
-    selected_supplier = st.sidebar.selectbox("Choose a supplier to analyze:", df["supplier_name"].unique())
+def render_analysis_tab(df, selected_supplier, selected_model_url):    
+    # st.sidebar.header("Supplier Selection")
+    # selected_supplier = st.sidebar.selectbox("Choose a supplier to analyze:", df["supplier_name"].unique())
 
     # Since it's a time-series, we pull the most recent month's data for the current status
     latest_month = df["month"].max()

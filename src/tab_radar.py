@@ -1,15 +1,15 @@
 import streamlit as st
 import plotly.graph_objects as go
 
-def render_radar_tab(df):
+def render_radar_tab(df, current_category):
     st.subheader("Multi-Vendor Category Comparison")
     
     # Filter by Category
-    selected_cat = st.selectbox("Select Category", df["category"].unique(), key="category_select")
+    # selected_cat = st.selectbox("Select Category", df["category"].unique(), key="category_select")
     
     # We only want to compare the LATEST performance snapshot
     latest_month = df["month"].max()
-    cat_df = df[(df["category"] == selected_cat) & (df["month"] == latest_month)].copy()
+    cat_df = df[(df["category"] == current_category) & (df["month"] == latest_month)].copy()
     
     if not cat_df.empty:
         # NORMALIZATION LOGIC: Transform raw MSI metrics into 0-100 scores for the radar axes
@@ -61,7 +61,7 @@ def render_radar_tab(df):
                 )
             ),
             showlegend=True,
-            title=f"MSI Performance Footprint: {selected_cat} ({latest_month})",
+            title=f"MSI Performance Footprint: {current_category} ({latest_month})",
             height=600
         )
         st.plotly_chart(fig, use_container_width=True)

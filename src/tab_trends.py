@@ -1,22 +1,18 @@
 import streamlit as st
 from src.utils import get_llm_score
 
-def render_trends_tab(df, selected_model_url):
+def render_trends_tab(df, selected_supplier, selected_model_url):
     st.subheader("Supplier Performance & Trend Analysis")
-    
-    # 1. THE "ART OF THE POSSIBLE": Trend Analysis
-    st.subheader("Predictive Trend Monitoring")
-    st.write("Analyze how MSI metrics are evolving to anticipate future supply chain disruptions.")
 
     # Let user pick a supplier to see their specific history
-    trend_supplier = st.selectbox("Select a Supplier to view Trends", df["supplier_name"].unique())
-    vendor_trend = df[df["supplier_name"] == trend_supplier].sort_values("month")
+    # trend_supplier = st.selectbox("Select a Supplier to view Trends", df["supplier_name"].unique())
+    vendor_trend = df[df["supplier_name"] == selected_supplier].sort_values("month")
 
     # Create two columns for charts
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
-        st.write(f"**Score Trend: {trend_supplier}**")
+        st.write(f"**Score Trend: {selected_supplier}**")
         # Line chart showing the base_score over time
         st.line_chart(vendor_trend.set_index("month")["base_score"])
 
@@ -39,7 +35,7 @@ def render_trends_tab(df, selected_model_url):
             
             # 2. Craft the 'Trend' Prompt
             trend_prompt = f"""
-            Analyze the following 6-month performance trend for {trend_supplier}:
+            Analyze the following 6-month performance trend for {selected_supplier}:
             
             {recent_history}
             
@@ -49,7 +45,7 @@ def render_trends_tab(df, selected_model_url):
             
             # 3. Call the LLM (Reusing your utility function)
             insights = get_llm_score(
-                trend_supplier, 
+                selected_supplier, 
                 vendor_trend['base_score'].iloc[-1], # Latest score
                 trend_prompt, 
                 selected_model_url
