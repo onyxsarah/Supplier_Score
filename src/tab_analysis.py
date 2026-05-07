@@ -1,0 +1,44 @@
+import streamlit as st
+from src.utils import get_llm_score
+
+def render_analysis_tab(df, selected_model_url):    
+    st.sidebar.header("Supplier Selection")
+    selected_supplier = st.sidebar.selectbox("Choose a supplier to analyze:", df["supplier_name"].unique())
+
+    # Since it's a time-series, we pull the most recent month's data for the current status
+    latest_month = df["month"].max()
+    supplier_row = df[(df["supplier_name"] == selected_supplier) & (df["month"] == latest_month)].iloc[0]
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.subheader(f"Current Operational Metrics ({latest_month})")
+        # MSI SPECIFIC METRICS
+        st.metric(label="Supplier Commits", value=f"{supplier_row['supplier_commits_pct']}%")
+        st.metric(label="Past-Due ASNs", value=supplier_row['past_due_asns'])
+        st.metric(label="Lead Time Deviation", value=f"{supplier_row['lead_time_dev_days']} days")
+        st.metric(label="PPV Variance", value=f"${supplier_row['ppv_variance_usd']:,}")
+
+    with col2:
+        st.subheader("Predictive Risk Analysis")
+        st.info(f"**News/Event Agent Output:** {supplier_row['recent_news_or_events']}")
+        
+        # We pass the new MSI metrics into the prompt via a combined context string
+        msi_context = (
+            f"Commits: {supplier_row['supplier_commits_pct']}%, "
+            f"ASNs: {supplier_row['past_due_asns']}, "
+            f"LT Dev: {supplier_row['lead_time_dev_days']} days, "
+            f"PPV: ${supplier_row['ppv_variance_usd']}"
+        )
+
+        if st.button("Run AI Scoring Agent"):
+            with st.spinner("Synthesizing metrics and external events..."):
+                # Pass the detailed MSI context to the LLM
+                ai_output = get_llm_score(
+                    supplier_row['supplier_name'],
+                    supplier_row['base_score'],
+                    f"{supplier_row['recent_news_or_events']} | Data Context: {msi_context}",
+                    selected_model_url
+                )
+                
+                st.metric(label="Agent-Adjusted Score (1-100)", value=ai_output["adjusted_score"])
+                st.write("**Agent Justification:**", ai_output["justification"])

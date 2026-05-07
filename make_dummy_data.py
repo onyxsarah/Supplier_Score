@@ -1,7 +1,8 @@
 import pandas as pd
 import numpy as np
+from datetime import datetime, timedelta
 
-# Set random seed for consistent and reproducible results
+# Set random seed
 np.random.seed(42)
 
 suppliers = [
@@ -10,42 +11,59 @@ suppliers = [
     "Zeta Fasteners", "Theta Steel Works", "Iota Rubber Co.", 
     "Kappa Assembly", "Lambda Micro"
 ]
-
 categories = ["Electronics", "Metals", "Plastics", "Logistics", "Packaging"]
+vendor_cats = {s: np.random.choice(categories) for s in suppliers}
 
-data = {
-    "supplier_id": [f"SUP_{i:03d}" for i in range(1, 11)],
-    "supplier_name": suppliers,
-    "category": np.random.choice(categories, size=10),
-    "on_time_delivery_pct": np.random.uniform(78.0, 99.0, size=10).round(2),
-    "defect_rate_pct": np.random.uniform(0.5, 4.8, size=10).round(2),
-    "lead_time_days": np.random.randint(14, 55, size=10),
-    "spend_volume_usd": np.random.randint(400000, 4800000, size=10),
-    "esg_score": np.random.randint(55, 96, size=10),
-    "recent_news_or_events": [
-        "Normal operations; minor port delays.",
-        "Labor shortages in logistics; 2-day delivery lag.",
-        "Excellent ESG audit score.",
-        "Weather disruption in shipping lane; potential delays.",
-        "Component shortages reported in upstream supply.",
-        "Consistent and reliable performance.",
-        "Steel tariff implementation may increase prices.",
-        "Batch quality defect identified; 100% replacement completed.",
-        "Cost-reduction program introduced; early results positive.",
-        "New facility opening, expected to double capacity."
-    ]
-}
+# Create 12 months of dates
+months = [datetime(2025, i, 1).strftime("%Y-%m") for i in range(1, 13)]
 
-df = pd.DataFrame(data)
+data_list = []
 
-# Calculate a baseline metric to mimic a raw scoring model
-df["base_score"] = (
-    (df["on_time_delivery_pct"] * 0.4) + 
-    ((100 - df["defect_rate_pct"] * 10) * 0.3) + 
-    ((60 - df["lead_time_days"]) * 0.3)
-).round(2)
+for supplier in suppliers:
+    # Base performance levels for each supplier to keep them consistent
+    base_commit = np.random.uniform(80, 95)
+    base_ppv = np.random.randint(-1000, 5000)
+    
+    for month in months:
+        # Add random noise to simulate real-world monthly fluctuation
+        commit_accuracy = np.clip(base_commit + np.random.normal(0, 3), 0, 100)
+        past_due = np.random.randint(0, 10)
+        lt_dev = np.random.randint(0, 8)
+        changes = np.random.randint(0, 5)
+        ppv = base_ppv + np.random.normal(0, 500)
+        
+        # Inject a "Scenario" into the timeline: 
+        # Let's say in October 2025, a Tariff/Trade event hits 'Beta Logix'
+        news = "Normal operations."
+        if supplier == "Beta Logix LLC" and month >= "2025-10":
+            ppv += 5000  # Cost spike
+            commit_accuracy -= 15 # Reliability drop
+            news = "Tariff implementation impact: costs surging, logistics slowed."
 
-# Save to local CSV file
-df.to_csv("supplier_data.csv", index=False)
-print("Dataset created successfully! Here is a preview:")
-print(df.head())
+        data_list.append({
+            "month": month,
+            "supplier_name": supplier,
+            "category": vendor_cats[supplier],
+            "supplier_commits_pct": round(commit_accuracy, 2),
+            "past_due_asns": past_due,
+            "lead_time_dev_days": lt_dev,
+            "commit_changes_count": changes,
+            "ppv_variance_usd": round(ppv, 2),
+            "recent_news_or_events": news
+        })
+
+df = pd.DataFrame(data_list)
+
+# MSI Scoring Logic (Applied monthly)
+def calculate_score(row):
+    asn_s = max(0, 100 - (row["past_due_asns"] * 6))
+    lt_s = max(0, 100 - (row["lead_time_dev_days"] * 8))
+    ch_s = max(0, 100 - (row["commit_changes_count"] * 12))
+    ppv_s = max(0, 100 - (row["ppv_variance_usd"] / 150))
+    
+    return round((row["supplier_commits_pct"] * 0.3) + (asn_s * 0.2) + (lt_s * 0.2) + (ch_s * 0.15) + (ppv_s * 0.15), 2)
+
+df["base_score"] = df.apply(calculate_score, axis=1)
+
+df.to_csv("supplier_timeseries_data.csv", index=False)
+print("Time-series dataset created! Total rows:", len(df))

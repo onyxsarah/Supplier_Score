@@ -1,0 +1,121 @@
+month,supplier_name,category,supplier_commits_pct,past_due_asns,lead_time_dev_days,commit_changes_count,ppv_variance_usd,recent_news_or_events,base_score
+2025-01,Alpha Components Inc.,Logistics,87.61,4,0,3,-598.72,Normal operations.,86.68
+2025-02,Alpha Components Inc.,Logistics,89.08,9,7,3,-1083.9,Normal operations.,70.41
+2025-03,Alpha Components Inc.,Logistics,89.68,6,3,0,-1253.99,Normal operations.,86.16
+2025-04,Alpha Components Inc.,Logistics,89.38,4,0,1,-1127.72,Normal operations.,91.34
+2025-05,Alpha Components Inc.,Logistics,87.22,4,1,3,-396.28,Normal operations.,84.76
+2025-06,Alpha Components Inc.,Logistics,91.35,7,6,2,-1420.55,Normal operations.,77.23
+2025-07,Alpha Components Inc.,Logistics,88.33,7,3,1,-675.33,Normal operations.,82.17
+2025-08,Alpha Components Inc.,Logistics,84.88,3,5,4,-1046.56,Normal operations.,77.71
+2025-09,Alpha Components Inc.,Logistics,91.23,7,5,3,-784.32,Normal operations.,76.35
+2025-10,Alpha Components Inc.,Logistics,88.67,1,6,4,-1020.55,Normal operations.,79.62
+2025-11,Alpha Components Inc.,Logistics,90.4,8,4,4,-827.04,Normal operations.,74.75
+2025-12,Alpha Components Inc.,Logistics,86.99,7,6,2,-564.16,Normal operations.,75.06
+2025-01,Beta Logix LLC,Packaging,85.67,4,1,1,-231.5,Normal operations.,87.73
+2025-02,Beta Logix LLC,Packaging,78.46,6,6,4,-59.18,Normal operations.,69.6
+2025-03,Beta Logix LLC,Packaging,85.42,2,0,2,69.12,Normal operations.,89.56
+2025-04,Beta Logix LLC,Packaging,84.07,0,4,1,-931.56,Normal operations.,87.95
+2025-05,Beta Logix LLC,Packaging,80.64,8,6,1,-1030.95,Normal operations.,74.22
+2025-06,Beta Logix LLC,Packaging,83.24,3,4,3,-758.5,Normal operations.,80.33
+2025-07,Beta Logix LLC,Packaging,82.32,3,4,2,-430.44,Normal operations.,81.53
+2025-08,Beta Logix LLC,Packaging,85.1,9,4,0,-428.54,Normal operations.,78.76
+2025-09,Beta Logix LLC,Packaging,82.67,3,5,2,-1086.67,Normal operations.,80.69
+2025-10,Beta Logix LLC,Packaging,65.66,8,6,0,4211.11,"Tariff implementation impact: costs surging, logistics slowed.",66.29
+2025-11,Beta Logix LLC,Packaging,70.53,8,3,4,3735.34,"Tariff implementation impact: costs surging, logistics slowed.",65.82
+2025-12,Beta Logix LLC,Packaging,60.02,4,0,2,4563.76,"Tariff implementation impact: costs surging, logistics slowed.",75.04
+2025-01,Gamma Tech Solutions,Plastics,83.56,7,0,3,-134.97,Normal operations.,81.4
+2025-02,Gamma Tech Solutions,Plastics,84.81,3,3,1,-374.22,Normal operations.,85.62
+2025-03,Gamma Tech Solutions,Plastics,81.77,7,0,2,-108.29,Normal operations.,82.64
+2025-04,Gamma Tech Solutions,Plastics,84.22,5,6,4,894.62,Normal operations.,71.57
+2025-05,Gamma Tech Solutions,Plastics,87.75,1,4,3,-1050.24,Normal operations.,84.38
+2025-06,Gamma Tech Solutions,Plastics,89.94,6,3,2,-1306.96,Normal operations.,82.69
+2025-07,Gamma Tech Solutions,Plastics,80.08,5,7,4,-671.12,Normal operations.,70.3
+2025-08,Gamma Tech Solutions,Plastics,88.26,0,0,3,359.16,Normal operations.,90.72
+2025-09,Gamma Tech Solutions,Plastics,89.84,2,3,3,-296.51,Normal operations.,84.65
+2025-10,Gamma Tech Solutions,Plastics,79.39,6,3,0,-302.72,Normal operations.,82.12
+2025-11,Gamma Tech Solutions,Plastics,81.28,1,7,0,437.97,Normal operations.,81.55
+2025-12,Gamma Tech Solutions,Plastics,87.55,1,6,1,99.66,Normal operations.,83.57
+2025-01,Delta Manufacturing,Packaging,78.74,0,7,3,4942.49,Normal operations.,72.08
+2025-02,Delta Manufacturing,Packaging,86.87,6,0,0,4959.21,Normal operations.,83.9
+2025-03,Delta Manufacturing,Packaging,87.77,2,3,0,4449.43,Normal operations.,84.68
+2025-04,Delta Manufacturing,Packaging,81.83,7,3,3,4999.13,Normal operations.,70.95
+2025-05,Delta Manufacturing,Packaging,78.32,8,2,0,5467.32,Normal operations.,75.23
+2025-06,Delta Manufacturing,Packaging,89.47,8,3,0,5119.92,Normal operations.,77.32
+2025-07,Delta Manufacturing,Packaging,83.85,3,7,2,4691.34,Normal operations.,72.06
+2025-08,Delta Manufacturing,Packaging,86.34,2,5,4,5831.4,Normal operations.,72.47
+2025-09,Delta Manufacturing,Packaging,86.6,1,4,0,4868.14,Normal operations.,83.51
+2025-10,Delta Manufacturing,Packaging,83.08,4,3,4,6243.08,Normal operations.,71.88
+2025-11,Delta Manufacturing,Packaging,92.22,0,7,0,4867.41,Normal operations.,81.6
+2025-12,Delta Manufacturing,Packaging,83.83,4,5,2,4978.3,Normal operations.,73.77
+2025-01,Epsilon Global Logistics,Packaging,90.84,4,6,2,430.17,Normal operations.,78.82
+2025-02,Epsilon Global Logistics,Packaging,88.37,0,7,2,-238.45,Normal operations.,81.95
+2025-03,Epsilon Global Logistics,Packaging,91.86,5,1,2,-562.87,Normal operations.,86.92
+2025-04,Epsilon Global Logistics,Packaging,88.56,5,6,1,136.86,Normal operations.,79.03
+2025-05,Epsilon Global Logistics,Packaging,88.65,9,0,0,-453.53,Normal operations.,86.25
+2025-06,Epsilon Global Logistics,Packaging,92.47,6,4,1,-304.09,Normal operations.,82.65
+2025-07,Epsilon Global Logistics,Packaging,92.76,8,7,4,316.89,Normal operations.,69.51
+2025-08,Epsilon Global Logistics,Packaging,87.67,7,7,3,307.5,Normal operations.,70.99
+2025-09,Epsilon Global Logistics,Packaging,86.53,5,2,0,1060.17,Normal operations.,85.7
+2025-10,Epsilon Global Logistics,Packaging,91.67,0,3,1,130.45,Normal operations.,90.77
+2025-11,Epsilon Global Logistics,Packaging,89.8,4,0,4,604.48,Normal operations.,84.34
+2025-12,Epsilon Global Logistics,Packaging,94.85,3,5,2,-15.62,Normal operations.,83.27
+2025-01,Zeta Fasteners,Metals,89.24,2,3,1,3120.89,Normal operations.,84.65
+2025-02,Zeta Fasteners,Metals,87.25,9,1,0,4194.65,Normal operations.,79.58
+2025-03,Zeta Fasteners,Metals,84.91,5,7,0,3192.44,Normal operations.,75.08
+2025-04,Zeta Fasteners,Metals,85.78,6,7,4,3822.93,Normal operations.,66.31
+2025-05,Zeta Fasteners,Metals,85.58,9,7,2,4285.86,Normal operations.,65.79
+2025-06,Zeta Fasteners,Metals,88.85,9,1,4,4300.0,Normal operations.,72.75
+2025-07,Zeta Fasteners,Metals,85.68,4,6,1,3311.44,Normal operations.,76.19
+2025-08,Zeta Fasteners,Metals,94.19,1,3,1,4025.63,Normal operations.,86.43
+2025-09,Zeta Fasteners,Metals,89.74,0,7,4,4538.0,Normal operations.,73.98
+2025-10,Zeta Fasteners,Metals,92.48,6,1,0,4136.24,Normal operations.,84.81
+2025-11,Zeta Fasteners,Metals,90.59,3,7,3,3827.12,Normal operations.,73.15
+2025-12,Zeta Fasteners,Metals,94.32,0,4,2,2745.09,Normal operations.,85.55
+2025-01,Theta Steel Works,Plastics,93.63,9,2,3,4332.75,Normal operations.,74.36
+2025-02,Theta Steel Works,Plastics,89.66,1,4,2,4037.31,Normal operations.,81.66
+2025-03,Theta Steel Works,Plastics,87.68,9,7,4,4945.45,Normal operations.,62.16
+2025-04,Theta Steel Works,Plastics,90.54,3,1,4,4811.8,Normal operations.,79.95
+2025-05,Theta Steel Works,Plastics,93.9,7,3,0,4295.05,Normal operations.,80.67
+2025-06,Theta Steel Works,Plastics,90.42,9,4,0,4825.38,Normal operations.,75.1
+2025-07,Theta Steel Works,Plastics,97.92,2,7,3,5231.01,Normal operations.,75.14
+2025-08,Theta Steel Works,Plastics,96.14,7,6,4,4091.21,Normal operations.,69.55
+2025-09,Theta Steel Works,Plastics,94.6,6,0,2,3831.42,Normal operations.,83.75
+2025-10,Theta Steel Works,Plastics,96.23,5,4,2,4397.5,Normal operations.,78.47
+2025-11,Theta Steel Works,Plastics,93.49,3,2,1,4324.74,Normal operations.,85.12
+2025-12,Theta Steel Works,Plastics,89.85,2,3,0,5433.19,Normal operations.,84.32
+2025-01,Iota Rubber Co.,Plastics,90.62,8,6,4,4921.53,Normal operations.,65.86
+2025-02,Iota Rubber Co.,Plastics,89.28,1,6,3,5425.65,Normal operations.,75.16
+2025-03,Iota Rubber Co.,Plastics,90.97,0,4,4,4836.03,Normal operations.,78.85
+2025-04,Iota Rubber Co.,Plastics,86.79,9,1,4,3909.61,Normal operations.,72.53
+2025-05,Iota Rubber Co.,Plastics,83.56,7,7,4,4627.5,Normal operations.,63.64
+2025-06,Iota Rubber Co.,Plastics,91.77,6,0,4,4349.31,Normal operations.,78.78
+2025-07,Iota Rubber Co.,Plastics,86.31,2,4,3,5268.06,Normal operations.,76.42
+2025-08,Iota Rubber Co.,Plastics,82.19,9,2,2,5373.02,Normal operations.,71.68
+2025-09,Iota Rubber Co.,Plastics,86.58,9,3,3,3842.01,Normal operations.,71.13
+2025-10,Iota Rubber Co.,Plastics,90.25,6,0,2,4856.01,Normal operations.,81.42
+2025-11,Iota Rubber Co.,Plastics,89.78,0,0,0,4632.44,Normal operations.,92.3
+2025-12,Iota Rubber Co.,Plastics,88.98,4,3,2,4594.3,Normal operations.,78.9
+2025-01,Kappa Assembly,Plastics,97.26,0,4,2,2715.11,Normal operations.,86.46
+2025-02,Kappa Assembly,Plastics,90.1,4,7,1,3000.15,Normal operations.,76.23
+2025-03,Kappa Assembly,Plastics,89.96,9,3,1,1834.47,Normal operations.,77.75
+2025-04,Kappa Assembly,Plastics,88.04,3,7,2,1843.08,Normal operations.,76.17
+2025-05,Kappa Assembly,Plastics,91.46,0,4,3,3450.09,Normal operations.,82.19
+2025-06,Kappa Assembly,Plastics,85.89,2,4,1,2851.83,Normal operations.,82.32
+2025-07,Kappa Assembly,Plastics,95.49,8,1,1,1646.84,Normal operations.,84.0
+2025-08,Kappa Assembly,Plastics,93.97,0,2,4,2277.41,Normal operations.,85.51
+2025-09,Kappa Assembly,Plastics,88.58,0,4,0,3230.09,Normal operations.,86.94
+2025-10,Kappa Assembly,Plastics,83.07,0,4,3,2061.35,Normal operations.,81.06
+2025-11,Kappa Assembly,Plastics,90.45,4,4,4,2535.49,Normal operations.,76.2
+2025-12,Kappa Assembly,Plastics,88.5,4,5,0,3189.99,Normal operations.,80.56
+2025-01,Lambda Micro,Packaging,79.32,0,0,1,2810.49,Normal operations.,89.19
+2025-02,Lambda Micro,Packaging,79.45,9,1,1,2994.07,Normal operations.,76.64
+2025-03,Lambda Micro,Packaging,85.76,1,3,0,3100.22,Normal operations.,86.63
+2025-04,Lambda Micro,Packaging,88.12,8,0,4,4023.67,Normal operations.,75.61
+2025-05,Lambda Micro,Packaging,86.4,2,6,3,3584.91,Normal operations.,74.94
+2025-06,Lambda Micro,Packaging,82.1,1,5,2,3266.18,Normal operations.,78.56
+2025-07,Lambda Micro,Packaging,82.69,8,5,0,2919.1,Normal operations.,74.29
+2025-08,Lambda Micro,Packaging,80.48,6,1,2,3813.22,Normal operations.,77.93
+2025-09,Lambda Micro,Packaging,84.84,9,7,0,3468.87,Normal operations.,69.98
+2025-10,Lambda Micro,Packaging,76.83,7,4,1,3118.23,Normal operations.,73.33
+2025-11,Lambda Micro,Packaging,77.37,2,6,0,3748.96,Normal operations.,77.46
+2025-12,Lambda Micro,Packaging,88.96,5,7,3,2595.07,Normal operations.,71.49
