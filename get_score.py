@@ -48,6 +48,30 @@ svg_code = """
 </svg>
 """
 
+"""
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="150" cy="150" r="145" fill="black" />
+
+  <path
+    d="
+      M 95 230
+      Q 120 140 150 65
+      Q 180 140 205 230
+      L 185 230
+      Q 170 170 150 130
+      Q 130 170 115 230
+      Z
+    "
+    fill="white"
+  />
+
+  <polygon
+    points="138,135 150,170 162,135"
+    fill="black"
+  />
+</svg>
+"""
+
 # 2. Convert to Base64
 b64_svg = base64.b64encode(svg_code.encode()).decode()
 logo_url = f"data:image/svg+xml;base64,{b64_svg}"
