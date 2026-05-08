@@ -64,4 +64,4 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     comparison_df = df[df["month"] == latest_month][
         ['supplier_name', 'category', 'base_score', 'supplier_commits_pct', 'past_due_asns', 'ppv_variance_usd']
     ]
-    st.dataframe(comparison_df.set_index('supplier_name'), use_container_width=True)
+    st.dataframe(comparison_df.set_index('supplier_name'), width="stretch")

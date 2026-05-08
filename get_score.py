@@ -23,58 +23,17 @@ st.markdown("""
         margin-top: auto;
         margin-bottom: auto;
     }
+    
+    /* Target the image itself inside that container and clip it to a circle */
+    [data-testid="stImage"] img {
+        clip-path: circle(35% at 50% 50%);
+        object-fit: contain;
+    }
     </style>
     """, unsafe_allow_html=True)
 
 # 2. Use a container to keep the header logic isolated
 header_container = st.container()
-
-# 1. Prepare the SVG string
-svg_code = """
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <circle cx="50" cy="50" r="48" fill="#001529"/>
-  <path d="M24,67 
-           C24,67 26,33 41,33 
-           C46,33 50,42 50,42 
-           C50,42 54,33 59,33 
-           C74,33 76,67 76,67 
-           L66,67 
-           C66,67 64,45 59,45 
-           C55,45 50,55 50,55 
-           L50,55 
-           C50,55 45,45 41,45 
-           C36,45 34,67 34,67 
-           Z" fill="white"/>
-</svg>
-"""
-
-"""
-<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="150" cy="150" r="145" fill="black" />
-
-  <path
-    d="
-      M 95 230
-      Q 120 140 150 65
-      Q 180 140 205 230
-      L 185 230
-      Q 170 170 150 130
-      Q 130 170 115 230
-      Z
-    "
-    fill="white"
-  />
-
-  <polygon
-    points="138,135 150,170 162,135"
-    fill="black"
-  />
-</svg>
-"""
-
-# 2. Convert to Base64
-b64_svg = base64.b64encode(svg_code.encode()).decode()
-logo_url = f"data:image/svg+xml;base64,{b64_svg}"
 
 with header_container:
     # A 4:1 ratio is usually the sweet spot for a long title + logo
@@ -86,7 +45,7 @@ with header_container:
 
     with col_logo:
         # Now use the encoded SVG as the image source
-        st.image(logo_url, width=100)
+        st.image('msi_logo.png', width=100)
 
 # 2. Load the Data
 @st.cache_data
