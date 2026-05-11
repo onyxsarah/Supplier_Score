@@ -1,66 +1,162 @@
+# src/tab_trends.py
 import streamlit as st
-from src.utils import get_llm_score
+import pandas as pd
+import numpy as np
+from src.utils import get_llm_forecast_insights
+
+# Import your brand-new modular chart scripts!
+from src.charts.chart_score_trend import generate_score_trend_chart
+from src.charts.chart_metric_drift import generate_metric_drift_chart
 
 def render_trends_tab(df, selected_supplier, selected_model_url):
     st.subheader("Supplier Performance & Trend Analysis")
 
-    # Let user pick a supplier to see their specific history
-    # trend_supplier = st.selectbox("Select a Supplier to view Trends", df["supplier_name"].unique())
-    vendor_trend = df[df["supplier_name"] == selected_supplier].sort_values("month")
+    # Get historical data sorted by month
+    vendor_trend = df[df["supplier_name"] == selected_supplier].sort_values("month").copy()
+    vendor_trend['month_dt'] = pd.to_datetime(vendor_trend['month'])
+    
+    # --- 1. ADVANCED FORECASTING & WORKING-HOTELLING BAND ENGINE ---
+    x_hist = np.array([d.toordinal() for d in vendor_trend['month_dt']])
+    n = len(x_hist)
+    
+    last_date = vendor_trend['month_dt'].max()
+    future_dates = [last_date + pd.DateOffset(months=i) for i in range(1, 4)]
+    x_future = np.array([d.toordinal() for d in future_dates])
+    
+    x_all = np.concatenate([x_hist, x_future])
+    months_all = list(vendor_trend['month']) + [d.strftime('%Y-%m') for d in future_dates]
 
-    # Create two columns for charts
+    def compute_wh_bounds(x_history, y_history, x_target):
+        # 1. Fit linear regression
+        slope, intercept = np.polyfit(x_history, y_history, 1)
+        y_fit_hist = slope * x_history + intercept
+        y_fit_target = slope * x_target + intercept
+        
+        # 2. Standard error of regression
+        residuals = y_history - y_fit_hist
+        dof = n - 2
+        s_e = np.sqrt(np.sum(residuals**2) / dof) if dof > 0 else 0.0
+        
+        # 3. Leverage calculations
+        x_mean = np.mean(x_history)
+        ssx = np.sum((x_history - x_mean)**2)
+        
+        # 4. Working-Hotelling Critical Value
+        f_crit = 4.25 if n < 15 else 3.84
+        W = np.sqrt(2 * f_crit)
+        
+        # Calculate base standard error of fit for all target points
+        se_fit = s_e * np.sqrt(1/n + ((x_target - x_mean)**2) / ssx) if ssx > 0 else np.zeros_like(x_target)
+        
+        # 5. Amplify future uncertainty to make the curve visually pronounced
+        # We apply an exponential growth factor to the standard error for points past the historical data
+        amplified_se = np.copy(se_fit)
+        for i in range(len(x_target)):
+            if i >= n: # If it's a forecasted month
+                months_out = i - n + 1
+                # Compounding expansion factor (1.0 for first, 1.6 for second, 2.5 for third)
+                amplified_se[i] = se_fit[i] * (1.35 ** months_out)
+        
+        lower_bound = y_fit_target - W * amplified_se
+        upper_bound = y_fit_target + W * amplified_se
+        
+        return y_fit_target, lower_bound, upper_bound
+
+    # Calculate math data
+    score_fit, score_lower, score_upper = compute_wh_bounds(x_hist, vendor_trend['base_score'].values, x_all)
+    commits_fit, commits_lower, commits_upper = compute_wh_bounds(x_hist, vendor_trend['supplier_commits_pct'].values, x_all)
+    ppv_fit, ppv_lower, ppv_upper = compute_wh_bounds(x_hist, vendor_trend['ppv_variance_usd'].values, x_all)
+
+    future_df = pd.DataFrame({
+        'month': [d.strftime('%Y-%m') for d in future_dates],
+        'base_score': score_fit[n:],
+        'supplier_commits_pct': commits_fit[n:],
+        'ppv_variance_usd': ppv_fit[n:]
+    })
+
+    # --- 2. RENDER MODULAR CHARTS ---
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
-        st.write(f"**Score Trend: {selected_supplier}**")
-        # Line chart showing the base_score over time
-        st.line_chart(vendor_trend.set_index("month")["base_score"])
+        st.write(f"**Score Trend & 3-Month Forecast: {selected_supplier}**")
+        # Call the modular score chart script
+        fig_score = generate_score_trend_chart(
+            vendor_trend, future_df, months_all, score_upper, score_lower
+        )
+        st.plotly_chart(fig_score, width="stretch")
 
     with chart_col2:
-        st.write(f"**Metric Drifts (Commits vs. PPV)**")
-        # Showing how commits and PPV fluctuate
-        # We normalize PPV briefly just for the chart display
-        trend_display = vendor_trend.set_index("month")[["supplier_commits_pct", "ppv_variance_usd"]]
-        st.line_chart(trend_display)
+        st.write(f"**Metric Drifts (Commits vs. PPV) + Forecast**")
+        # Call the modular metric drift chart script
+        fig_drift = generate_metric_drift_chart(
+            vendor_trend, future_df, months_all, 
+            commits_upper, commits_lower, ppv_upper, ppv_lower
+        )
+        st.plotly_chart(fig_drift, width="stretch")
 
-    # 2. Scenario Forecasting Note
-    # st.info(f"**Proactive Insight:** Observe the correlation between news events in Tab 1 and the score dips in the charts above. This allows for predictive planning before the next procurement cycle.")
     st.write("---")
-    if st.button("Generate AI Trend Insights"):
-        with st.spinner("Analyzing historical patterns..."):
-            # 1. Prepare the data for the LLM (last 6 months)
+    
+    # --- 3. GENERATIVE FORECAST INSIGHTS ---
+    if st.button("Generate AI Trend & Forecast Insights"):
+        with st.spinner("Analyzing historical patterns and math projections..."):
+            
+            # Prepare past 6 months to string
             recent_history = vendor_trend.tail(6)[
                 ['month', 'base_score', 'supplier_commits_pct', 'ppv_variance_usd']
             ].to_string(index=False)
             
-            # 2. Craft the 'Trend' Prompt
-            trend_prompt = f"""
-            Analyze the following 6-month performance trend for {selected_supplier}:
+            # Prepare 3-month math forecast to string
+            future_projection = future_df[
+                ['month', 'base_score', 'supplier_commits_pct', 'ppv_variance_usd']
+            ].to_string(index=False)
             
+            # 1. Update the prompt to strictly enforce the JSON structure we want to parse
+            trend_prompt = f"""
+            You are a supply chain forecasting agent. Review the performance history and 3-month statistical projection for {selected_supplier}.
+            
+            ACTUAL 6-MONTH HISTORY:
             {recent_history}
             
-            Identify any specific 'drifts' (e.g., is accuracy falling while cost is rising?). 
-            Predict potential risks for the next quarter and provide a strategic recommendation.
+            STATISTICAL 3-MONTH PROJECTION:
+            {future_projection}
+            
+            TASK:
+            1. Evaluate if the statistical forecast makes sense based on historical trend acceleration/deceleration.
+            2. Identify risk areas (e.g., if Commit rates are projected to slide or PPV costs are climbing).
+            3. Act as a predictive partner: Provide 2 concrete mitigation strategies we should initiate with {selected_supplier} before these projected dips occur next quarter.
+
+            OUTPUT FORMAT:
+            You must return your response strictly as a JSON object with a single key "justification". Do not include any markdown styling, code blocks, or extra text.
+            
+            Example format:
+            {{
+                "justification": "### Forecast Evaluation\\nYour evaluation here...\\n\\n### Risk Areas\\nYour identified risks here...\\n\\n### Mitigation Strategies\\n1. Strategy one...\\n2. Strategy two..."
+            }}
             """
             
-            # 3. Call the LLM (Reusing your utility function)
-            insights = get_llm_score(
-                selected_supplier, 
-                vendor_trend['base_score'].iloc[-1], # Latest score
+            # 2. Call get_llm_forecast_insights with exactly 2 arguments: the compiled prompt and the URL
+            insights = get_llm_forecast_insights(
                 trend_prompt, 
                 selected_model_url
             )
             
-            # 4. Display the output
-            st.markdown("### 🤖 AI Trend Insights")
-            st.write(insights["justification"])
+            st.markdown("### 🤖 AI Forecast & Mitigation Strategies")
+            
+            # 3. Safely display the parsed output or fall back gracefully
+            if isinstance(insights, dict) and "justification" in insights:
+                st.write(insights["justification"])
+            elif isinstance(insights, dict) and "error" in insights:
+                st.error(insights["error"])
+            else:
+                # Fallback if the parser had to return raw text
+                st.write(insights)
     
     st.write("---")
-    # 3. Latest Snapshot Table
+    
+    # 4. Latest Snapshot Table
     latest_month = df["month"].max()
     st.write(f"### Current Rankings ({latest_month})")
     
-    # Filter to show only the most recent data in the main table
     comparison_df = df[df["month"] == latest_month][
         ['supplier_name', 'category', 'base_score', 'supplier_commits_pct', 'past_due_asns', 'ppv_variance_usd']
     ]
