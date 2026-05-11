@@ -1,5 +1,23 @@
 import streamlit as st
 from src.utils import get_llm_score
+import json
+import re
+
+def safe_parse_json(output):
+    """Safely parses LLM output into a dictionary, handling markdown blocks."""
+    if isinstance(output, dict):
+        return output
+    
+    if isinstance(output, str):
+        # 1. Strip markdown code block wrappers if Ollama wrapped them
+        cleaned = re.sub(r"^```json\s*|\s*```$", "", output.strip(), flags=re.MULTILINE)
+        try:
+            return json.loads(cleaned)
+        except json.JSONDecodeError:
+            # Fallback if it's completely unparseable raw text
+            return {"justification": output}
+            
+    return {}
 
 def render_analysis_tab(df, selected_supplier, selected_model_url):    
     # st.sidebar.header("Supplier Selection")
@@ -40,5 +58,12 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
                     selected_model_url
                 )
                 
+                # 1. Safely parse the output first
+                parsed_output = safe_parse_json(ai_output)
+
+                # 2. Extract the justification safely with a default fallback
+                justification = parsed_output.get("justification", "No justification provided by the model.")
+
+                # 3. Render it in Streamlit
                 st.metric(label="Agent-Adjusted Score (1-100)", value=ai_output["adjusted_score"])
-                st.write("**Agent Justification:**", ai_output["justification"])
+                st.write("**Agent Justification:**", justification)
