@@ -11,7 +11,7 @@ def generate_score_trend_chart(vendor_trend, future_df, months_all, score_upper,
     forecast_upper = list(score_upper[n_hist - 1:])
     forecast_lower = list(score_lower[n_hist - 1:])
 
-    # 1. Shaded Band (ONLY on the projected/transition slice)
+    # 1. Shaded Band (ONLY on the projected/transition slice - Hidden from legend)
     fig.add_trace(go.Scatter(
         x=forecast_months + forecast_months[::-1],
         y=list(np.clip(forecast_upper, 0, 100)) + list(np.clip(forecast_lower, 0, 100))[::-1],
@@ -20,26 +20,26 @@ def generate_score_trend_chart(vendor_trend, future_df, months_all, score_upper,
         line=dict(color='rgba(255,255,255,0)'),
         hoverinfo="skip",
         showlegend=False,
-        name="Score Forecast Range"
+        name="Performance Score 95% Confidence Interval"
     ))
 
-    # 2. Actual Base Score (Solid Line)
+    # 2. Actual Performance Score (Solid Line)
     fig.add_trace(go.Scatter(
         x=vendor_trend['month'],
         y=vendor_trend['base_score'],
-        name="Actual Score",
+        name="Actual Performance Score",
         line=dict(color="#1f77b4", width=3),
         mode='lines+markers'
     ))
     
-    # 3. Projected Base Score (Dashed Line)
+    # 3. Projected Performance Score (Dashed Line)
     proj_score_x = [vendor_trend['month'].iloc[-1]] + list(future_df['month'])
     proj_score_y = [vendor_trend['base_score'].iloc[-1]] + list(future_df['base_score'])
     
     fig.add_trace(go.Scatter(
         x=proj_score_x,
         y=proj_score_y,
-        name="Projected Score",
+        name="Projected Performance Score",
         line=dict(color="#1f77b4", width=3, dash='dash'),
         mode='lines+markers'
     ))
@@ -50,6 +50,6 @@ def generate_score_trend_chart(vendor_trend, future_df, months_all, score_upper,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         hovermode="x unified"
     )
-    fig.update_yaxes(title_text="Base Score", range=[0, 105])
+    fig.update_yaxes(title_text="Performance Score", range=[0, 105])
 
     return fig

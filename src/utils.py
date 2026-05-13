@@ -136,3 +136,32 @@ def get_llm_forecast_insights(prompt, model_url):
         return {
             "justification": f"### ⚠️ Could Not Load AI Insights\n\n**Error Details:** `{str(e)}`"
         }
+    
+def render_dashboard_glossary():
+    """
+    Renders a standardized, clean metrics glossary at the bottom of a dashboard tab.
+    """
+    st.write("") # Add visual breathing room
+    st.write("---")
+    
+    with st.expander("📘 System Metrics Glossary & Definitions", expanded=False):
+        st.markdown("""
+        ### Core Performance Metrics
+        
+        * **Performance Score**
+          The primary composite health rating calculated for a supplier based on operational metrics, quality, and delivery consistency. Scaled from 0 to 100.
+          
+        * **Supplier Commitments (%)**
+          Measures supplier reliability during the order confirmation phase. It tracks the percentage of requested inventory volume or schedule deadlines that the supplier officially confirmed and committed to fulfill. A downward trend acts as an early warning indicator for capacity constraints, labor issues, or material shortages down the line.
+          
+        * **Purchase Price Variance**
+          Measures procurement cost stability by tracking the financial difference between the actual price paid for inventory and its budgeted standard cost:
+          $$\\text{Purchase Price Variance} = (\\text{Standard Price} - \\text{Actual Price}) \\times \\text{Quantity Purchased}$$
+          * **Negative Variance:** Indicates the actual price paid was *higher* than standard budget baseline thresholds, showing an unfavorable cost overrun.
+          * **Positive Variance:** Indicates procurement savings where parts were secured below standard budgeted costs.
+          
+        ### Statistical Forecasting Models
+        
+        * **Advanced Forecasting & Confidence Intervals**
+          The shaded areas represent a **Working-Hotelling 95% Confidence Band**. This visualizes the statistical boundaries of where the trend line is mathematically expected to fall. The expanding 'trumpet' shape highlights compounding uncertainty further into the future.
+        """)

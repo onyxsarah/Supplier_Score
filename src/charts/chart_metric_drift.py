@@ -10,15 +10,15 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
     n_hist = len(vendor_trend)
     forecast_months = months_all[n_hist - 1:]
     
-    # Slice limits for Commits
+    # Slice limits for Commitments
     commits_f_upper = list(commits_upper[n_hist - 1:])
     commits_f_lower = list(commits_lower[n_hist - 1:])
     
-    # Slice limits for PPV
+    # Slice limits for Purchase Price Variance
     ppv_f_upper = list(ppv_upper[n_hist - 1:])
     ppv_f_lower = list(ppv_lower[n_hist - 1:])
 
-    # 1. Commits Confidence Band (Left Axis - Enhanced Opacity, Forecast Only)
+    # 1. Supplier Commitments Confidence Band (Left Axis - Enhanced Opacity, Forecast Only)
     fig.add_trace(
         go.Scatter(
             x=forecast_months + forecast_months[::-1],
@@ -28,12 +28,12 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
             line=dict(color='rgba(255,255,255,0)'),
             hoverinfo="skip",
             showlegend=False,
-            name="Commits Forecast Range"
+            name="Supplier Commitments 95% Confidence Interval"
         ),
         secondary_y=False,
     )
 
-    # 2. PPV Variance Confidence Band (Mapped to Right Axis, Forecast Only)
+    # 2. Purchase Price Variance Confidence Band (Mapped to Right Axis, Forecast Only)
     fig.add_trace(
         go.Scatter(
             x=forecast_months + forecast_months[::-1],
@@ -43,57 +43,57 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
             line=dict(color='rgba(255,255,255,0)'),
             hoverinfo="skip",
             showlegend=False,
-            name="PPV Forecast Range"
+            name="Purchase Price Variance 95% Confidence Interval"
         ),
         secondary_y=True,
     )
 
-    # 3. Actual Commits (Solid Line)
+    # 3. Actual Supplier Commitments (Solid Line)
     fig.add_trace(
         go.Scatter(
             x=vendor_trend['month'],
             y=vendor_trend['supplier_commits_pct'],
-            name="Commits (Actual)",
+            name="Supplier Commitments (Actual)",
             line=dict(color="#1f77b4", width=3),
             mode='lines+markers'
         ),
         secondary_y=False,
     )
     
-    # 4. Projected Commits (Dashed Line)
+    # 4. Projected Supplier Commitments (Dashed Line)
     proj_commits_x = [vendor_trend['month'].iloc[-1]] + list(future_df['month'])
     proj_commits_y = [vendor_trend['supplier_commits_pct'].iloc[-1]] + list(future_df['supplier_commits_pct'])
     fig.add_trace(
         go.Scatter(
             x=proj_commits_x,
             y=proj_commits_y,
-            name="Commits (Proj)",
+            name="Supplier Commitments (Projected)",
             line=dict(color="#1f77b4", width=3, dash='dash'),
             mode='lines+markers'
         ),
         secondary_y=False,
     )
 
-    # 5. Actual PPV (Solid Line)
+    # 5. Actual Purchase Price Variance (Solid Line)
     fig.add_trace(
         go.Scatter(
             x=vendor_trend['month'],
             y=vendor_trend['ppv_variance_usd'],
-            name="PPV (Actual)",
+            name="Purchase Price Variance (Actual)",
             line=dict(color="#ff7f0e", width=3),
             mode='lines+markers'
         ),
         secondary_y=True,
     )
     
-    # 6. Projected PPV (Dashed Line)
+    # 6. Projected Purchase Price Variance (Dashed Line)
     proj_ppv_x = [vendor_trend['month'].iloc[-1]] + list(future_df['month'])
     proj_ppv_y = [vendor_trend['ppv_variance_usd'].iloc[-1]] + list(future_df['ppv_variance_usd'])
     fig.add_trace(
         go.Scatter(
             x=proj_ppv_x,
             y=proj_ppv_y,
-            name="PPV (Proj)",
+            name="Purchase Price Variance (Projected)",
             line=dict(color="#ff7f0e", width=3, dash='dash'),
             mode='lines+markers'
         ),
@@ -107,7 +107,7 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         hovermode="x unified"
     )
-    fig.update_yaxes(title_text="Commits (%)", range=[0, 105], secondary_y=False)
-    fig.update_yaxes(title_text="PPV Variance ($)", secondary_y=True)
+    fig.update_yaxes(title_text="Supplier Commitments (%)", range=[0, 105], secondary_y=False)
+    fig.update_yaxes(title_text="Purchase Price Variance ($)", secondary_y=True)
 
     return fig

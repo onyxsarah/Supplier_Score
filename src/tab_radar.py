@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.graph_objects as go
+from src.utils import render_dashboard_glossary
 
 def render_radar_tab(df, current_category):
     st.subheader("Multi-Vendor Category Comparison")
@@ -75,3 +76,6 @@ def render_radar_tab(df, current_category):
         st.caption("Note: All metrics normalized to 0-100 scale. Larger area indicates superior performance.")
     else:
         st.warning("No suppliers match this category.")
+    
+    # Render the shared glossary component at the absolute bottom
+    render_dashboard_glossary()

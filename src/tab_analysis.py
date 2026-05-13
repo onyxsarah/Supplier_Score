@@ -2,6 +2,7 @@ import streamlit as st
 from src.utils import get_llm_score
 import json
 import re
+from src.utils import render_dashboard_glossary
 
 def safe_parse_json(output):
     """Safely parses LLM output into a dictionary, handling markdown blocks."""
@@ -34,7 +35,7 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
         st.metric(label="Supplier Commits", value=f"{supplier_row['supplier_commits_pct']}%")
         st.metric(label="Past-Due ASNs", value=supplier_row['past_due_asns'])
         st.metric(label="Lead Time Deviation", value=f"{supplier_row['lead_time_dev_days']} days")
-        st.metric(label="PPV Variance", value=f"${supplier_row['ppv_variance_usd']:,}")
+        st.metric(label="Purchase Price Variance", value=f"${supplier_row['ppv_variance_usd']:,}")
 
     with col2:
         st.subheader("Predictive Risk Analysis")
@@ -45,7 +46,7 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
             f"Commits: {supplier_row['supplier_commits_pct']}%, "
             f"ASNs: {supplier_row['past_due_asns']}, "
             f"LT Dev: {supplier_row['lead_time_dev_days']} days, "
-            f"PPV: ${supplier_row['ppv_variance_usd']}"
+            f"Purchase Price Variance: ${supplier_row['ppv_variance_usd']}"
         )
 
         if st.button("Run AI Scoring Agent"):
@@ -67,3 +68,6 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
                 # 3. Render it in Streamlit
                 st.metric(label="Agent-Adjusted Score (1-100)", value=ai_output["adjusted_score"])
                 st.write("**Agent Justification:**", justification)
+
+    # Render the shared glossary component at the absolute bottom
+    render_dashboard_glossary()

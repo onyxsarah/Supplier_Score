@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-from src.utils import get_llm_forecast_insights
+from src.utils import get_llm_forecast_insights, render_dashboard_glossary
 
 # Import your brand-new modular chart scripts!
 from src.charts.chart_score_trend import generate_score_trend_chart
@@ -78,16 +78,14 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
-        st.write(f"**Score Trend & 3-Month Forecast: {selected_supplier}**")
-        # Call the modular score chart script
+        st.write(f"**Performance Score Trend & 3-Month Forecast: {selected_supplier}**")
         fig_score = generate_score_trend_chart(
             vendor_trend, future_df, months_all, score_upper, score_lower
         )
         st.plotly_chart(fig_score, width="stretch")
 
     with chart_col2:
-        st.write(f"**Metric Drifts (Commits vs. PPV) + Forecast**")
-        # Call the modular metric drift chart script
+        st.write(f"**Metric Drifts (Supplier Commitments vs. Purchase Price Variance) + Forecast**")
         fig_drift = generate_metric_drift_chart(
             vendor_trend, future_df, months_all, 
             commits_upper, commits_lower, ppv_upper, ppv_lower
@@ -122,15 +120,15 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
             
             TASK:
             1. Evaluate if the statistical forecast makes sense based on historical trend acceleration/deceleration.
-            2. Identify risk areas (e.g., if Commit rates are projected to slide or PPV costs are climbing).
+            2. Identify risk areas (e.g., if Supplier Commitment rates are projected to slide or Purchase Price Variance costs are climbing/becoming more negative).
             3. Act as a predictive partner: Provide 2 concrete mitigation strategies we should initiate with {selected_supplier} before these projected dips occur next quarter.
 
             OUTPUT FORMAT:
-            You must return your response strictly as a JSON object with a single key "justification". Do not include any markdown styling, code blocks, or extra text.
+            You must return your response strictly as a JSON object with a single key "justification". Do not include any markdown styling, code blocks, or extra text in the raw response.
             
             Example format:
             {{
-                "justification": "### Forecast Evaluation\\nYour evaluation here...\\n\\n### Risk Areas\\nYour identified risks here...\\n\\n### Mitigation Strategies\\n1. Strategy one...\\n2. Strategy two..."
+                "justification": "### 1. Forecast Evaluation\\nYour text...\\n\\n### 2. Key Risk Areas\\nYour text...\\n\\n### 3. Mitigation Strategies\\n* Strategy 1\\n* Strategy 2"
             }}
             """
             
@@ -161,3 +159,6 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
         ['supplier_name', 'category', 'base_score', 'supplier_commits_pct', 'past_due_asns', 'ppv_variance_usd']
     ]
     st.dataframe(comparison_df.set_index('supplier_name'), width="stretch")
+    
+    # Render the shared glossary component at the absolute bottom
+    render_dashboard_glossary()
