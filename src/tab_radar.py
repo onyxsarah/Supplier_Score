@@ -19,8 +19,8 @@ def render_radar_tab(df, current_category):
         # Define the axes for the radar chart
         radar_categories = [
             'Commits (%)', 
-            'ASN Reliability', 
-            'LT Stability', 
+            'Advance Shipping Notice Reliability', 
+            'Lead Time Deviation', 
             'Cost (PPV) Score', 
             'Predictability'
         ]
@@ -52,7 +52,7 @@ def render_radar_tab(df, current_category):
                 hovertemplate=(
                     f"<b>{row['supplier_name']}</b><br>"
                     f"Commits: {row['supplier_commits_pct']}%<br>"
-                    f"Past-Due ASNs: {row['past_due_asns']}<br>"
+                    f"Past-Due ASN: {row['past_due_asns']}<br>"
                     f"LT Deviation: {row['lead_time_dev_days']} days<br>"
                     f"PPV Variance: ${row['ppv_variance_usd']:,}<br>"
                     f"Commit Changes: {row['commit_changes_count']}<br>"

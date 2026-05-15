@@ -33,7 +33,7 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
         st.subheader(f"Current Operational Metrics ({latest_month})")
         # MSI SPECIFIC METRICS
         st.metric(label="Supplier Commits", value=f"{supplier_row['supplier_commits_pct']}%")
-        st.metric(label="Past-Due ASNs", value=supplier_row['past_due_asns'])
+        st.metric(label="Past-Due Advance Shipping Notice", value=supplier_row['past_due_asns'])
         st.metric(label="Lead Time Deviation", value=f"{supplier_row['lead_time_dev_days']} days")
         st.metric(label="Purchase Price Variance", value=f"${supplier_row['ppv_variance_usd']:,}")
 
