@@ -6,7 +6,7 @@ import base64
 from src.utils import load_msi_data
 from src.tab_analysis import render_analysis_tab
 from src.tab_trends import render_trends_tab
-from src.tab_radar import render_radar_tab
+from src.tab_supplier_selection import render_supplier_selection_story
 
 st.set_page_config(page_title="MSI Supplier Demo", layout="wide")
 # 1. Add this CSS at the top of your script (or in your existing style block)
@@ -86,16 +86,16 @@ st.sidebar.info(f"**Category:** {current_category}")
 # selected_model_url = st.sidebar.text_input("Model Endpoint", value="http://localhost:11434/api/generate")
 
 # 2. Pass these into your Tabs
-tab1, tab2, tab3 = st.tabs(["Single Supplier", "Trends", "Category Comparison"])
+tab1, tab2, tab3 = st.tabs(["Category Comparison", "Performance Trends", "Single Supplier Deep-Dive"])
 
 with tab1:
-    # Pass the globally selected supplier
-    render_analysis_tab(df, selected_supplier, selected_model_url)
+    # STEP 1: The Macro Sourcing Story & Radar Footprint
+    render_supplier_selection_story(df, current_category)
 
 with tab2:
-    # Pass the globally selected supplier
+    # STEP 2: The Trajectory, Moving Regressions & Shaded Horizon
     render_trends_tab(df, selected_supplier, selected_model_url)
 
 with tab3:
-    # Pass the category associated with that supplier
-    render_radar_tab(df, current_category)
+    # STEP 3: The Micro Drill-Down, Historical Tables & Incident Log
+    render_analysis_tab(df, selected_supplier, selected_model_url)

@@ -9,7 +9,6 @@ def load_msi_data():
     return pd.read_csv("supplier_timeseries_data.csv")
 
 def get_llm_score(supplier_name, performance_score, news_event, model_url):
-    import re
     headers = {"Content-Type": "application/json"}
     
     # Check if the user selected LM Studio (uses OpenAI format)
@@ -55,15 +54,29 @@ Respond in JSON format with keys "adjusted_score" and "justification".
             result = response.json()
             raw_text = result["response"]
             
-        # Clean up any markdown blocks or conversational padding
-        raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+        # 1. Clean up any markdown blocks or conversational padding
+        cleaned_text = raw_text.strip()
+        if cleaned_text.startswith("```json"):
+            cleaned_text = cleaned_text[7:]
+        elif cleaned_text.startswith("```"):
+            cleaned_text = cleaned_text[3:]
+        if cleaned_text.endswith("```"):
+            cleaned_text = cleaned_text[:-3]
+        cleaned_text = cleaned_text.strip()
         
-        # Extract JSON object using regex if there's residual surrounding text
-        match = re.search(r'\{.*\}', raw_text, re.DOTALL)
+        # 2. STRIP THE UNDERSCORE BUG: Erase rogue '\_' escape blocks dropped by Mistral
+        cleaned_text = cleaned_text.replace(r"\_", "_")
+        
+        # 3. FIX INVALID BACKSLASHES: Protect against general broken escape symbols
+        valid_escapes = r'(["\\\/bfnrt]|u[0-9a-fA-F]{4})'
+        cleaned_text = re.sub(r'\\(?!' + valid_escapes + r')', r'\\\\', cleaned_text)
+        
+        # 4. Extract and parse the valid JSON object string boundaries
+        match = re.search(r'\{.*\}', cleaned_text, re.DOTALL)
         if match:
             parsed_result = json.loads(match.group(0))
         else:
-            parsed_result = json.loads(raw_text)
+            parsed_result = json.loads(cleaned_text)
             
         return parsed_result
         
@@ -117,6 +130,9 @@ def get_llm_forecast_insights(prompt, model_url):
             cleaned_text = cleaned_text[:-3]
         cleaned_text = cleaned_text.strip()
 
+        # FIX THE UNDERSCORE BUG HERE TOO:
+        cleaned_text = cleaned_text.replace(r"\_", "_")
+
         # 5. Fix invalid backslashes (prevents the 'Invalid \escape' parser crash!)
         valid_escapes = r'(["\\\/bfnrt]|u[0-9a-fA-F]{4})'
         cleaned_text = re.sub(r'\\(?!' + valid_escapes + r')', r'\\\\', cleaned_text)
@@ -131,8 +147,6 @@ def get_llm_forecast_insights(prompt, model_url):
         return parsed_result
         
     except Exception as e:
-        # Graceful UI fallback: Package the error into the "justification" key 
-        # so st.write(insights["justification"]) never throws a KeyError
         return {
             "justification": f"### ⚠️ Could Not Load AI Insights\n\n**Error Details:** `{str(e)}`"
         }
