@@ -1,78 +1,95 @@
 import streamlit as st
+import pandas as pd
 from src.utils import get_llm_score
 import json
 import re
 from src.utils import render_dashboard_glossary
 
 def safe_parse_json(output):
-    print(output)
-    """Smart parser that extracts valid text payloads and discards trailing connection faults."""
-    
-    # 1. If it's already a clean dictionary, check if it's the error string fallback
+    """Parses local model JSON string outputs safely, filtering backslash flaws."""
     if isinstance(output, dict):
-        justification_str = str(output.get("justification", ""))
-        
-        # If it's just a pure error block with no real content, flag it for troubleshooting
-        if ("Connection Error" in justification_str or "Invalid \\escape" in justification_str) and len(justification_str) < 100:
-            return {
-                "is_network_error": True,
-                "justification": "⚠️ Local server connection hiccup. Click the button again to synchronize."
-            }
         return output
-    
-    # 2. If it's a raw text block (or multiple blocks smashed together)
     if isinstance(output, str):
-        # Look for a valid JSON structure that has a long, real justification sentence
-        # This regex un-links stacked or duplicated dictionaries
-        matches = re.findall(r'(\{[^{}]*\})', output)
-        
-        for match in matches:
-            try:
-                # Clean out rogue underscore escapes Mistral drops in
-                sanitized_match = match.replace(r"\_", "_")
-                parsed = json.loads(sanitized_match)
-                
-                # VALIDATION CHECK: If it has a real justification that isn't an error message, salvage it!
-                just_text = parsed.get("justification", "")
-                if just_text and "Connection Error" not in str(just_text):
-                    return parsed
-            except json.JSONDecodeError:
-                continue
-                
-        # Fallback if no clean JSON blocks could be salvaged out of the string
-        cleaned_fallback = re.sub(r"^```json\s*|\s*```$", "", output.strip(), flags=re.MULTILINE)
-        cleaned_fallback = cleaned_fallback.replace(r"\_", "_")
+        cleaned = re.sub(r"^```json\s*|\s*```$", "", output.strip(), flags=re.MULTILINE)
+        cleaned = cleaned.replace(r"\_", "_")
         try:
-            return json.loads(cleaned_fallback)
+            return json.loads(cleaned)
         except json.JSONDecodeError:
-            return {"justification": output}
-            
+            try:
+                sanitized = re.sub(r'(?<!\\)\\(?!["\\/bfnrtu])', r'\\\\', cleaned)
+                return json.loads(sanitized)
+            except json.JSONDecodeError:
+                return {"justification": output}
     return {}
 
 def render_analysis_tab(df, selected_supplier, selected_model_url):    
-    # Extract the absolute latest snapshot data row for consistency mapping
-    latest_month = df["month"].max()
-    supplier_row = df[(df["supplier_name"] == selected_supplier) & (df["month"] == latest_month)].iloc[0]
+    # Isolate all records for the selected supplier sorted sequentially
+    supplier_history = df[df["supplier_name"] == selected_supplier].sort_values("month")
+    supplier_row = supplier_history.iloc[-1] # Newest snapshot row
+    latest_month = supplier_row["month"]
 
-    # Set up single-source-of-truth anchor metrics
+    # Target anchor elements
     actual_score = supplier_row["base_score"]
     actual_commits = supplier_row["supplier_commits_pct"]
     actual_ppv = supplier_row["ppv_variance_usd"]
     actual_news = supplier_row["recent_news_or_events"]
+    actual_incident = supplier_row.get("historical_incident_log", "No logged deviations.")
 
-    col1, col2 = st.columns(2)
+    # --- TOP ROW: HIGHLIGHT SUMMARY CARDS ---
+    st.markdown(f"## 🛠️ Performance Deep-Dive: {selected_supplier}")
+    
+    m_col1, m_col2, m_col3, m_col4 = st.columns(4)
+    with m_col1:
+        st.metric(label="Current Health Score", value=f"{actual_score} / 100")
+    with m_col2:
+        # Calculate trailing momentum change vs prior period
+        prior_score = supplier_history.iloc[-2]["base_score"] if len(supplier_history) > 1 else actual_score
+        score_delta = round(actual_score - prior_score, 2)
+        st.metric(label="Score Momentum", value=f"{score_delta} pts", delta=score_delta)
+    with m_col3:
+        st.metric(label="Order Confirmation Rate", value=f"{actual_commits}%")
+    with m_col4:
+        st.metric(label="Financial Variance (PPV)", value=f"${actual_ppv:,}")
+
+    st.write("---")
+
+    # --- MIDDLE SECTION: OPERATIONAL RAW METRICS & AI AGENT ---
+    col1, col2 = st.columns([1, 1])
+    
     with col1:
-        st.subheader(f"Current Operational Metrics ({latest_month})")
-        st.metric(label="Supplier Commits", value=f"{actual_commits}%")
-        st.metric(label="Past-Due Advance Shipping Notice", value=supplier_row['past_due_asns'])
-        st.metric(label="Lead Time Deviation", value=f"{supplier_row['lead_time_dev_days']} days")
-        st.metric(label="Purchase Price Variance", value=f"${actual_ppv:,}")
+        st.subheader("📋 Core KPI Execution Snapshot")
+        st.info(f"**News/Event Context:** {actual_news}")
+        
+        # Nicely styled operational table display
+        kpi_data = {
+            "Operational Metric Dimension": [
+                "Supplier Commit Rate (%)", 
+                "Past-Due Advance Shipping Notices (ASNs)", 
+                "Lead Time Variance (Days)", 
+                "Schedule Change Vulnerability"
+            ],
+            "Current Realized Value": [
+                f"{actual_commits}%",
+                f"{supplier_row['past_due_asns']} open alerts",
+                f"{supplier_row['lead_time_dev_days']} days deviation",
+                f"{supplier_row['commit_changes_count']} adjustments"
+            ]
+        }
+        st.table(pd.DataFrame(kpi_data))
+        
+        # Explicit Alert Box for the New Historical Incident Field
+        st.markdown("### 🚨 Logged Operational Exceptions")
+        if "CRITICAL" in actual_incident:
+            st.error(f"**Flagged Incident:** {actual_incident}")
+        elif "Minor" in actual_incident or "delay" in actual_incident.lower():
+            st.warning(f"**Flagged Incident:** {actual_incident}")
+        else:
+            st.success(f"**Flagged Incident:** {actual_incident}")
 
     with col2:
-        st.subheader("Predictive Risk Analysis")
-        st.info(f"**News/Event Agent Output:** {actual_news}")
+        st.subheader("🤖 GenAI Synthesis & Root-Cause Analysis")
+        st.write("Trigger the LLM scoring agent to analyze combined market macro events alongside local incident exceptions.")
         
-        # Rigorous formatting prompt to instruct healthy local LLMs
         strict_analysis_prompt = f"""
         You are a supply chain risk analysis agent evaluating {selected_supplier}. 
         We have calculated their current operational composite score to be exactly {actual_score}/100.
@@ -81,16 +98,18 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
         - Composite Score: {actual_score}/100
         - Supplier Commitments: {actual_commits}%
         - Purchase Price Variance (PPV): ${actual_ppv:,}
-        - Logged Events/News: "{actual_news}"
+        - Logged Category Macro Events: "{actual_news}"
+        - Internal Facility Incident Log: "{actual_incident}"
         
         TASK:
         Write an executive data-driven justification explaining this performance. Reference their actual score of {actual_score}/100.
+        Connect internal facility incidents or global macro news back to why their final score sits at {actual_score}.
         
         OUTPUT FORMAT:
-        Return response strictly as a JSON object with a single key "justification". Do not wrap in markdown markdown code blocks.
+        Return response strictly as a JSON object with a single key "justification". Do not wrap in markdown code blocks.
         """
 
-        if st.button("Run AI Scoring Agent"):
+        if st.button("Run Dynamic Root-Cause Agent"):
             with st.spinner("Synthesizing metrics and external events..."):
                 ai_output = get_llm_score(
                     supplier_row['supplier_name'],
@@ -99,16 +118,34 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
                     selected_model_url
                 )
                 
-                # Run through the secure error sanitization filter
                 parsed_output = safe_parse_json(ai_output)
-                justification = parsed_output.get("justification", "No justification provided by the model.")
+                justification = parsed_output.get("justification", "No justification text available.")
 
-                # If it's a caught network connection drop, output a warning block instead of broken metrics
-                if parsed_output.get("is_network_error", False):
-                    st.error(justification)
-                else:
-                    st.metric(label="Agent-Verified Score (1-100)", value=f"{actual_score}/100")
-                    st.write("**Agent Justification:**", justification)
+                st.markdown("#### **Agent Justification Output:**")
+                st.info(justification)
 
-    # Render system glossary along the layout baseline
+    st.write("---")
+
+    # --- BOTTOM SECTION: COMPLETE CHRONOLOGICAL AUDIT TRAIL ---
+    st.subheader("⏳ Complete 12-Month Historical Audit Ledger")
+    st.write("Review all trailing data blocks saved into the central data store for this partner profile.")
+    
+    # Format dataframe columns to look presentation-ready
+    audit_ledger = supplier_history.copy()
+    audit_ledger = audit_ledger[[
+        "month", "base_score", "supplier_commits_pct", 
+        "past_due_asns", "lead_time_dev_days", "ppv_variance_usd", "historical_incident_log"
+    ]].rename(columns={
+        "month": "Recording Period",
+        "base_score": "Composite Score",
+        "supplier_commits_pct": "Commit Rate",
+        "past_due_asns": "Past-Due ASNs",
+        "lead_time_dev_days": "Lead Time Dev (Days)",
+        "ppv_variance_usd": "PPV Variance ($)",
+        "historical_incident_log": "Logged Incident Log Record"
+    }).set_index("Recording Period")
+    
+    st.dataframe(audit_ledger, use_container_width=True)
+
+    # Render system glossary at the absolute baseline footer line
     render_dashboard_glossary()

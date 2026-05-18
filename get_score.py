@@ -73,7 +73,7 @@ st.sidebar.header("Global Controls")
 # Supplier Selection
 selected_supplier = st.sidebar.selectbox(
     "Select Supplier to Analyze", 
-    df["supplier_name"].unique()
+    sorted(df["supplier_name"].unique())
 )
 
 # Automatically find the category for that supplier

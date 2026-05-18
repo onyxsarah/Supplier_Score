@@ -1,121 +1,229 @@
-month,supplier_name,category,supplier_commits_pct,past_due_asns,lead_time_dev_days,commit_changes_count,ppv_variance_usd,recent_news_or_events,base_score
-2025-06-17,Alpha Components Inc.,Logistics,87.61,4,0,3,-598.72,Normal operations.,86.68
-2025-07-17,Alpha Components Inc.,Logistics,89.08,9,7,3,-1083.9,Normal operations.,70.41
-2025-08-16,Alpha Components Inc.,Logistics,89.68,6,3,0,-1253.99,Normal operations.,86.16
-2025-09-15,Alpha Components Inc.,Logistics,89.38,4,0,1,-1127.72,Normal operations.,91.34
-2025-10-15,Alpha Components Inc.,Logistics,87.22,4,1,3,-396.28,Normal operations.,84.76
-2025-11-14,Alpha Components Inc.,Logistics,91.35,7,6,2,-1420.55,Normal operations.,77.23
-2025-12-14,Alpha Components Inc.,Logistics,88.33,7,3,1,-675.33,Normal operations.,82.17
-2026-01-13,Alpha Components Inc.,Logistics,84.88,3,5,4,-1046.56,Normal operations.,77.71
-2026-02-12,Alpha Components Inc.,Logistics,91.23,7,5,3,-784.32,Normal operations.,76.35
-2026-03-14,Alpha Components Inc.,Logistics,88.67,1,6,4,-1020.55,Normal operations.,79.62
-2026-04-13,Alpha Components Inc.,Logistics,90.4,8,4,4,-827.04,Normal operations.,74.75
-2026-05-13,Alpha Components Inc.,Logistics,86.99,7,6,2,-564.16,Normal operations.,75.06
-2025-06-17,Beta Logix LLC,Packaging,85.67,4,1,1,-231.5,Normal operations.,87.73
-2025-07-17,Beta Logix LLC,Packaging,78.46,6,6,4,-59.18,Normal operations.,69.6
-2025-08-16,Beta Logix LLC,Packaging,85.42,2,0,2,69.12,Normal operations.,89.56
-2025-09-15,Beta Logix LLC,Packaging,84.07,0,4,1,-931.56,Normal operations.,87.95
-2025-10-15,Beta Logix LLC,Packaging,80.64,8,6,1,-1030.95,Normal operations.,74.22
-2025-11-14,Beta Logix LLC,Packaging,83.24,3,4,3,-758.5,Normal operations.,80.33
-2025-12-14,Beta Logix LLC,Packaging,82.32,3,4,2,-430.44,Normal operations.,81.53
-2026-01-13,Beta Logix LLC,Packaging,85.1,9,4,0,-428.54,Normal operations.,78.76
-2026-02-12,Beta Logix LLC,Packaging,82.67,3,5,2,-1086.67,Normal operations.,80.69
-2026-03-14,Beta Logix LLC,Packaging,65.66,8,6,0,4211.11,"Tariff implementation impact: costs surging, logistics slowed.",66.29
-2026-04-13,Beta Logix LLC,Packaging,70.53,8,3,4,3735.34,"Tariff implementation impact: costs surging, logistics slowed.",65.82
-2026-05-13,Beta Logix LLC,Packaging,60.02,4,0,2,4563.76,"Tariff implementation impact: costs surging, logistics slowed.",75.04
-2025-06-17,Gamma Tech Solutions,Plastics,83.56,7,0,3,-134.97,Normal operations.,81.4
-2025-07-17,Gamma Tech Solutions,Plastics,84.81,3,3,1,-374.22,Normal operations.,85.62
-2025-08-16,Gamma Tech Solutions,Plastics,81.77,7,0,2,-108.29,Normal operations.,82.64
-2025-09-15,Gamma Tech Solutions,Plastics,84.22,5,6,4,894.62,Normal operations.,71.57
-2025-10-15,Gamma Tech Solutions,Plastics,87.75,1,4,3,-1050.24,Normal operations.,84.38
-2025-11-14,Gamma Tech Solutions,Plastics,89.94,6,3,2,-1306.96,Normal operations.,82.69
-2025-12-14,Gamma Tech Solutions,Plastics,80.08,5,7,4,-671.12,Normal operations.,70.3
-2026-01-13,Gamma Tech Solutions,Plastics,88.26,0,0,3,359.16,Normal operations.,90.72
-2026-02-12,Gamma Tech Solutions,Plastics,89.84,2,3,3,-296.51,Normal operations.,84.65
-2026-03-14,Gamma Tech Solutions,Plastics,79.39,6,3,0,-302.72,Normal operations.,82.12
-2026-04-13,Gamma Tech Solutions,Plastics,81.28,1,7,0,437.97,Normal operations.,81.55
-2026-05-13,Gamma Tech Solutions,Plastics,87.55,1,6,1,99.66,Normal operations.,83.57
-2025-06-17,Delta Manufacturing,Packaging,78.74,0,7,3,4942.49,Normal operations.,72.08
-2025-07-17,Delta Manufacturing,Packaging,86.87,6,0,0,4959.21,Normal operations.,83.9
-2025-08-16,Delta Manufacturing,Packaging,87.77,2,3,0,4449.43,Normal operations.,84.68
-2025-09-15,Delta Manufacturing,Packaging,81.83,7,3,3,4999.13,Normal operations.,70.95
-2025-10-15,Delta Manufacturing,Packaging,78.32,8,2,0,5467.32,Normal operations.,75.23
-2025-11-14,Delta Manufacturing,Packaging,89.47,8,3,0,5119.92,Normal operations.,77.32
-2025-12-14,Delta Manufacturing,Packaging,83.85,3,7,2,4691.34,Normal operations.,72.06
-2026-01-13,Delta Manufacturing,Packaging,86.34,2,5,4,5831.4,Normal operations.,72.47
-2026-02-12,Delta Manufacturing,Packaging,86.6,1,4,0,4868.14,Normal operations.,83.51
-2026-03-14,Delta Manufacturing,Packaging,83.08,4,3,4,6243.08,Normal operations.,71.88
-2026-04-13,Delta Manufacturing,Packaging,92.22,0,7,0,4867.41,Normal operations.,81.6
-2026-05-13,Delta Manufacturing,Packaging,83.83,4,5,2,4978.3,Normal operations.,73.77
-2025-06-17,Epsilon Global Logistics,Packaging,90.84,4,6,2,430.17,Normal operations.,78.82
-2025-07-17,Epsilon Global Logistics,Packaging,88.37,0,7,2,-238.45,Normal operations.,81.95
-2025-08-16,Epsilon Global Logistics,Packaging,91.86,5,1,2,-562.87,Normal operations.,86.92
-2025-09-15,Epsilon Global Logistics,Packaging,88.56,5,6,1,136.86,Normal operations.,79.03
-2025-10-15,Epsilon Global Logistics,Packaging,88.65,9,0,0,-453.53,Normal operations.,86.25
-2025-11-14,Epsilon Global Logistics,Packaging,92.47,6,4,1,-304.09,Normal operations.,82.65
-2025-12-14,Epsilon Global Logistics,Packaging,92.76,8,7,4,316.89,Normal operations.,69.51
-2026-01-13,Epsilon Global Logistics,Packaging,87.67,7,7,3,307.5,Normal operations.,70.99
-2026-02-12,Epsilon Global Logistics,Packaging,86.53,5,2,0,1060.17,Normal operations.,85.7
-2026-03-14,Epsilon Global Logistics,Packaging,91.67,0,3,1,130.45,Normal operations.,90.77
-2026-04-13,Epsilon Global Logistics,Packaging,89.8,4,0,4,604.48,Normal operations.,84.34
-2026-05-13,Epsilon Global Logistics,Packaging,94.85,3,5,2,-15.62,Normal operations.,83.27
-2025-06-17,Zeta Fasteners,Metals,89.24,2,3,1,3120.89,Normal operations.,84.65
-2025-07-17,Zeta Fasteners,Metals,87.25,9,1,0,4194.65,Normal operations.,79.58
-2025-08-16,Zeta Fasteners,Metals,84.91,5,7,0,3192.44,Normal operations.,75.08
-2025-09-15,Zeta Fasteners,Metals,85.78,6,7,4,3822.93,Normal operations.,66.31
-2025-10-15,Zeta Fasteners,Metals,85.58,9,7,2,4285.86,Normal operations.,65.79
-2025-11-14,Zeta Fasteners,Metals,88.85,9,1,4,4300.0,Normal operations.,72.75
-2025-12-14,Zeta Fasteners,Metals,85.68,4,6,1,3311.44,Normal operations.,76.19
-2026-01-13,Zeta Fasteners,Metals,94.19,1,3,1,4025.63,Normal operations.,86.43
-2026-02-12,Zeta Fasteners,Metals,89.74,0,7,4,4538.0,Normal operations.,73.98
-2026-03-14,Zeta Fasteners,Metals,92.48,6,1,0,4136.24,Normal operations.,84.81
-2026-04-13,Zeta Fasteners,Metals,90.59,3,7,3,3827.12,Normal operations.,73.15
-2026-05-13,Zeta Fasteners,Metals,94.32,0,4,2,2745.09,Normal operations.,85.55
-2025-06-17,Theta Steel Works,Plastics,93.63,9,2,3,4332.75,Normal operations.,74.36
-2025-07-17,Theta Steel Works,Plastics,89.66,1,4,2,4037.31,Normal operations.,81.66
-2025-08-16,Theta Steel Works,Plastics,87.68,9,7,4,4945.45,Normal operations.,62.16
-2025-09-15,Theta Steel Works,Plastics,90.54,3,1,4,4811.8,Normal operations.,79.95
-2025-10-15,Theta Steel Works,Plastics,93.9,7,3,0,4295.05,Normal operations.,80.67
-2025-11-14,Theta Steel Works,Plastics,90.42,9,4,0,4825.38,Normal operations.,75.1
-2025-12-14,Theta Steel Works,Plastics,97.92,2,7,3,5231.01,Normal operations.,75.14
-2026-01-13,Theta Steel Works,Plastics,96.14,7,6,4,4091.21,Normal operations.,69.55
-2026-02-12,Theta Steel Works,Plastics,94.6,6,0,2,3831.42,Normal operations.,83.75
-2026-03-14,Theta Steel Works,Plastics,96.23,5,4,2,4397.5,Normal operations.,78.47
-2026-04-13,Theta Steel Works,Plastics,93.49,3,2,1,4324.74,Normal operations.,85.12
-2026-05-13,Theta Steel Works,Plastics,89.85,2,3,0,5433.19,Normal operations.,84.32
-2025-06-17,Iota Rubber Co.,Plastics,90.62,8,6,4,4921.53,Normal operations.,65.86
-2025-07-17,Iota Rubber Co.,Plastics,89.28,1,6,3,5425.65,Normal operations.,75.16
-2025-08-16,Iota Rubber Co.,Plastics,90.97,0,4,4,4836.03,Normal operations.,78.85
-2025-09-15,Iota Rubber Co.,Plastics,86.79,9,1,4,3909.61,Normal operations.,72.53
-2025-10-15,Iota Rubber Co.,Plastics,83.56,7,7,4,4627.5,Normal operations.,63.64
-2025-11-14,Iota Rubber Co.,Plastics,91.77,6,0,4,4349.31,Normal operations.,78.78
-2025-12-14,Iota Rubber Co.,Plastics,86.31,2,4,3,5268.06,Normal operations.,76.42
-2026-01-13,Iota Rubber Co.,Plastics,82.19,9,2,2,5373.02,Normal operations.,71.68
-2026-02-12,Iota Rubber Co.,Plastics,86.58,9,3,3,3842.01,Normal operations.,71.13
-2026-03-14,Iota Rubber Co.,Plastics,90.25,6,0,2,4856.01,Normal operations.,81.42
-2026-04-13,Iota Rubber Co.,Plastics,89.78,0,0,0,4632.44,Normal operations.,92.3
-2026-05-13,Iota Rubber Co.,Plastics,88.98,4,3,2,4594.3,Normal operations.,78.9
-2025-06-17,Kappa Assembly,Plastics,97.26,0,4,2,2715.11,Normal operations.,86.46
-2025-07-17,Kappa Assembly,Plastics,90.1,4,7,1,3000.15,Normal operations.,76.23
-2025-08-16,Kappa Assembly,Plastics,89.96,9,3,1,1834.47,Normal operations.,77.75
-2025-09-15,Kappa Assembly,Plastics,88.04,3,7,2,1843.08,Normal operations.,76.17
-2025-10-15,Kappa Assembly,Plastics,91.46,0,4,3,3450.09,Normal operations.,82.19
-2025-11-14,Kappa Assembly,Plastics,85.89,2,4,1,2851.83,Normal operations.,82.32
-2025-12-14,Kappa Assembly,Plastics,95.49,8,1,1,1646.84,Normal operations.,84.0
-2026-01-13,Kappa Assembly,Plastics,93.97,0,2,4,2277.41,Normal operations.,85.51
-2026-02-12,Kappa Assembly,Plastics,88.58,0,4,0,3230.09,Normal operations.,86.94
-2026-03-14,Kappa Assembly,Plastics,83.07,0,4,3,2061.35,Normal operations.,81.06
-2026-04-13,Kappa Assembly,Plastics,90.45,4,4,4,2535.49,Normal operations.,76.2
-2026-05-13,Kappa Assembly,Plastics,88.5,4,5,0,3189.99,Normal operations.,80.56
-2025-06-17,Lambda Micro,Packaging,79.32,0,0,1,2810.49,Normal operations.,89.19
-2025-07-17,Lambda Micro,Packaging,79.45,9,1,1,2994.07,Normal operations.,76.64
-2025-08-16,Lambda Micro,Packaging,85.76,1,3,0,3100.22,Normal operations.,86.63
-2025-09-15,Lambda Micro,Packaging,88.12,8,0,4,4023.67,Normal operations.,75.61
-2025-10-15,Lambda Micro,Packaging,86.4,2,6,3,3584.91,Normal operations.,74.94
-2025-11-14,Lambda Micro,Packaging,82.1,1,5,2,3266.18,Normal operations.,78.56
-2025-12-14,Lambda Micro,Packaging,82.69,8,5,0,2919.1,Normal operations.,74.29
-2026-01-13,Lambda Micro,Packaging,80.48,6,1,2,3813.22,Normal operations.,77.93
-2026-02-12,Lambda Micro,Packaging,84.84,9,7,0,3468.87,Normal operations.,69.98
-2026-03-14,Lambda Micro,Packaging,76.83,7,4,1,3118.23,Normal operations.,73.33
-2026-04-13,Lambda Micro,Packaging,77.37,2,6,0,3748.96,Normal operations.,77.46
-2026-05-13,Lambda Micro,Packaging,88.96,5,7,3,2595.07,Normal operations.,71.49
+month,supplier_name,category,supplier_commits_pct,past_due_asns,lead_time_dev_days,commit_changes_count,ppv_variance_usd,recent_news_or_events,historical_incident_log,base_score
+2025-06-22,Alpha Components Inc.,Electronics,88.6,4,1,2,-524.63,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,87.1
+2025-07-22,Alpha Components Inc.,Electronics,82.22,2,4,1,-487.84,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,84.55
+2025-08-21,Alpha Components Inc.,Electronics,87.3,1,3,3,-468.34,Normal sector operations. Steady demand.,No operational anomalies reported this period.,85.26
+2025-09-20,Alpha Components Inc.,Electronics,87.8,3,3,3,-570.39,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,83.11
+2025-10-20,Alpha Components Inc.,Electronics,87.55,4,0,2,-494.63,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,88.36
+2025-11-19,Alpha Components Inc.,Electronics,85.74,4,1,3,-55.77,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,83.98
+2025-12-19,Alpha Components Inc.,Electronics,84.69,4,2,1,-388.53,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,86.0
+2026-01-18,Alpha Components Inc.,Electronics,89.3,1,1,3,-706.25,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.3
+2026-02-17,Alpha Components Inc.,Electronics,81.8,3,3,0,-653.17,Normal sector operations. Steady demand.,No operational anomalies reported this period.,86.79
+2026-03-19,Alpha Components Inc.,Electronics,78.72,1,6,3,-814.99,Global semiconductor fabrication plant maintenance tightening wafer supply.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,78.23
+2026-04-18,Alpha Components Inc.,Electronics,81.48,4,2,0,-214.27,Global semiconductor fabrication plant maintenance tightening wafer supply.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.66
+2026-05-18,Alpha Components Inc.,Electronics,79.55,2,4,0,-156.5,Global semiconductor fabrication plant maintenance tightening wafer supply.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,85.22
+2025-06-22,Lambda Micro,Electronics,92.54,0,3,2,3086.96,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,86.28
+2025-07-22,Lambda Micro,Electronics,89.29,5,4,2,3603.89,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,77.18
+2025-08-21,Lambda Micro,Electronics,95.15,0,2,0,3362.97,Normal sector operations. Steady demand.,No operational anomalies reported this period.,91.98
+2025-09-20,Lambda Micro,Electronics,94.23,5,2,0,3494.84,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,85.57
+2025-10-20,Lambda Micro,Electronics,93.28,3,4,3,3184.3,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,79.4
+2025-11-19,Lambda Micro,Electronics,92.51,4,2,0,3381.13,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,86.37
+2025-12-19,Lambda Micro,Electronics,93.4,2,3,1,3456.43,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,85.56
+2026-01-18,Lambda Micro,Electronics,94.32,5,3,3,3621.46,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,78.47
+2026-02-17,Lambda Micro,Electronics,96.49,3,0,2,3326.67,Normal sector operations. Steady demand.,No operational anomalies reported this period.,88.42
+2026-03-19,Lambda Micro,Electronics,86.42,5,2,3,3163.65,Global semiconductor fabrication plant maintenance tightening wafer supply.,Scheduled software update to supplier ERP caused an order confirmation delay.,78.16
+2026-04-18,Lambda Micro,Electronics,80.42,4,2,2,3377.66,Global semiconductor fabrication plant maintenance tightening wafer supply.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,79.15
+2026-05-18,Lambda Micro,Electronics,88.19,5,2,3,3224.18,Global semiconductor fabrication plant maintenance tightening wafer supply.,Minor packaging cosmetic scuffs flagged at receiving dock.,78.63
+2025-06-22,Omicron Circuits,Electronics,84.95,2,0,0,3142.62,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,89.94
+2025-07-22,Omicron Circuits,Electronics,82.75,4,0,0,3562.47,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,86.46
+2025-08-21,Omicron Circuits,Electronics,83.75,1,3,2,4051.37,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,81.47
+2025-09-20,Omicron Circuits,Electronics,79.6,5,4,3,3258.53,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,72.82
+2025-10-20,Omicron Circuits,Electronics,84.38,0,0,3,4116.14,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,85.8
+2025-11-19,Omicron Circuits,Electronics,87.18,2,1,2,3721.08,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,84.83
+2025-12-19,Omicron Circuits,Electronics,81.11,0,0,3,3378.02,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,85.55
+2026-01-18,Omicron Circuits,Electronics,84.11,0,0,1,3736.94,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.7
+2026-02-17,Omicron Circuits,Electronics,80.34,1,0,3,3681.37,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,83.82
+2026-03-19,Omicron Circuits,Electronics,77.07,2,2,0,3609.48,Global semiconductor fabrication plant maintenance tightening wafer supply.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,83.91
+2026-04-18,Omicron Circuits,Electronics,78.95,3,2,3,3600.51,Global semiconductor fabrication plant maintenance tightening wafer supply.,Temporary forklift maintenance breakdown caused minor loading delay.,77.88
+2026-05-18,Omicron Circuits,Electronics,77.47,2,2,2,3713.22,Global semiconductor fabrication plant maintenance tightening wafer supply.,Minor packaging cosmetic scuffs flagged at receiving dock.,80.33
+2025-06-22,Theta Steel Works,Metals,74.87,4,0,3,2992.05,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,79.27
+2025-07-22,Theta Steel Works,Metals,82.06,3,2,0,3118.0,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,84.7
+2025-08-21,Theta Steel Works,Metals,83.66,5,4,2,4151.33,Normal sector operations. Steady demand.,No operational anomalies reported this period.,74.95
+2025-09-20,Theta Steel Works,Metals,81.72,4,0,3,3494.65,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,80.82
+2025-10-20,Theta Steel Works,Metals,83.64,2,3,2,2975.85,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,81.32
+2025-11-19,Theta Steel Works,Metals,77.61,5,2,3,3160.06,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,75.52
+2025-12-19,Theta Steel Works,Metals,81.75,5,4,2,3335.48,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,75.19
+2026-01-18,Theta Steel Works,Metals,79.7,0,2,3,3053.93,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,82.26
+2026-02-17,Theta Steel Works,Metals,83.85,1,2,3,3260.74,Normal sector operations. Steady demand.,No operational anomalies reported this period.,82.09
+2026-03-19,Theta Steel Works,Metals,82.65,5,1,2,2990.32,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,80.6
+2026-04-18,Theta Steel Works,Metals,79.51,0,0,2,2878.09,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",No operational anomalies reported this period.,87.37
+2026-05-18,Theta Steel Works,Metals,78.63,1,2,1,2951.65,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Minor packaging cosmetic scuffs flagged at receiving dock.,84.44
+2025-06-22,Beta Logix LLC,Metals,94.15,0,3,2,1752.19,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,88.09
+2025-07-22,Beta Logix LLC,Metals,86.66,5,2,0,2350.1,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.45
+2025-08-21,Beta Logix LLC,Metals,86.09,1,1,1,1857.19,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,89.37
+2025-09-20,Beta Logix LLC,Metals,88.33,0,4,3,1649.55,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,83.05
+2025-10-20,Beta Logix LLC,Metals,90.44,5,4,3,1905.61,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,77.43
+2025-11-19,Beta Logix LLC,Metals,94.72,3,4,1,1528.23,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,85.09
+2025-12-19,Beta Logix LLC,Metals,87.29,1,1,0,1152.82,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,92.23
+2026-01-18,Beta Logix LLC,Metals,88.63,1,1,0,2248.39,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,91.54
+2026-02-17,Beta Logix LLC,Metals,89.76,0,4,0,1688.62,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,88.84
+2026-03-19,Beta Logix LLC,Metals,81.87,2,3,1,6559.74,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",CRITICAL: Shipment held at border security check due to tariff paperwork audit.,79.0
+2026-04-18,Beta Logix LLC,Metals,75.97,1,1,3,6811.6,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",CRITICAL: Shipment held at border security check due to tariff paperwork audit.,77.78
+2026-05-18,Beta Logix LLC,Metals,73.32,5,4,2,6218.46,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",CRITICAL: Shipment held at border security check due to tariff paperwork audit.,69.78
+2025-06-22,Sigma Foundry,Metals,90.63,4,4,3,1875.78,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,78.71
+2025-07-22,Sigma Foundry,Metals,90.8,2,3,3,1533.41,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,83.11
+2025-08-21,Sigma Foundry,Metals,94.59,0,4,2,1277.66,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,87.1
+2025-09-20,Sigma Foundry,Metals,90.24,0,1,2,1825.5,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,90.05
+2025-10-20,Sigma Foundry,Metals,88.41,5,1,0,1439.19,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,87.48
+2025-11-19,Sigma Foundry,Metals,86.76,1,4,1,1984.07,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.64
+2025-12-19,Sigma Foundry,Metals,89.07,4,1,0,1542.35,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,88.78
+2026-01-18,Sigma Foundry,Metals,91.53,4,4,0,1823.39,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,84.44
+2026-02-17,Sigma Foundry,Metals,92.0,2,0,2,1435.96,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,90.16
+2026-03-19,Sigma Foundry,Metals,93.82,5,4,3,1471.53,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Minor packaging cosmetic scuffs flagged at receiving dock.,78.87
+2026-04-18,Sigma Foundry,Metals,93.48,2,0,1,1906.36,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Minor packaging cosmetic scuffs flagged at receiving dock.,91.94
+2026-05-18,Sigma Foundry,Metals,89.81,0,4,2,2625.2,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,84.32
+2025-06-22,Titan Ironworks,Metals,88.43,3,2,1,-842.36,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.77
+2025-07-22,Titan Ironworks,Metals,87.95,3,2,0,-1046.42,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,90.63
+2025-08-21,Titan Ironworks,Metals,91.98,3,0,1,-683.63,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,92.88
+2025-09-20,Titan Ironworks,Metals,85.39,5,4,3,-731.89,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,78.55
+2025-10-20,Titan Ironworks,Metals,89.66,1,4,0,-875.11,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,90.17
+2025-11-19,Titan Ironworks,Metals,88.56,4,0,1,-1243.53,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,91.21
+2025-12-19,Titan Ironworks,Metals,88.17,4,3,3,-861.17,Normal sector operations. Steady demand.,No operational anomalies reported this period.,82.31
+2026-01-18,Titan Ironworks,Metals,87.04,3,2,1,-246.77,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.76
+2026-02-17,Titan Ironworks,Metals,85.64,4,4,1,-1367.73,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,84.06
+2026-03-19,Titan Ironworks,Metals,91.42,4,0,2,-663.51,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Minor packaging cosmetic scuffs flagged at receiving dock.,89.69
+2026-04-18,Titan Ironworks,Metals,84.69,0,3,0,-576.53,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Minor packaging cosmetic scuffs flagged at receiving dock.,91.18
+2026-05-18,Titan Ironworks,Metals,86.59,5,1,3,-667.7,"Tariff implementation impact: localized raw material costs surging, logistics slowed.",Scheduled software update to supplier ERP caused an order confirmation delay.,83.64
+2025-06-22,Gamma Tech Solutions,Plastics,94.91,4,2,3,620.85,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,84.45
+2025-07-22,Gamma Tech Solutions,Plastics,97.69,0,1,2,332.1,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,93.77
+2025-08-21,Gamma Tech Solutions,Plastics,93.82,0,4,1,361.87,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.58
+2025-09-20,Gamma Tech Solutions,Plastics,99.17,2,3,1,441.49,Normal sector operations. Steady demand.,No operational anomalies reported this period.,90.31
+2025-10-20,Gamma Tech Solutions,Plastics,100.0,1,3,3,409.51,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,88.19
+2025-11-19,Gamma Tech Solutions,Plastics,92.2,3,3,0,484.47,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,88.78
+2025-12-19,Gamma Tech Solutions,Plastics,94.77,0,0,0,153.96,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,98.28
+2026-01-18,Gamma Tech Solutions,Plastics,97.01,4,4,1,943.16,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,85.16
+2026-02-17,Gamma Tech Solutions,Plastics,97.43,1,1,3,1095.0,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.93
+2026-03-19,Gamma Tech Solutions,Plastics,95.39,0,1,3,567.33,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,91.05
+2026-04-18,Gamma Tech Solutions,Plastics,99.01,0,2,2,448.66,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,92.45
+2026-05-18,Gamma Tech Solutions,Plastics,95.29,2,0,0,1023.34,Normal sector operations. Steady demand.,No operational anomalies reported this period.,95.16
+2025-06-22,Iota Rubber Co.,Plastics,95.47,4,1,1,1649.74,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,88.79
+2025-07-22,Iota Rubber Co.,Plastics,90.9,5,0,2,1076.26,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.59
+2025-08-21,Iota Rubber Co.,Plastics,88.26,0,1,3,1716.65,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.76
+2025-09-20,Iota Rubber Co.,Plastics,82.99,2,2,1,1475.52,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,86.02
+2025-10-20,Iota Rubber Co.,Plastics,90.28,4,4,1,2317.78,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,81.77
+2025-11-19,Iota Rubber Co.,Plastics,92.19,1,1,1,1570.87,Normal sector operations. Steady demand.,No operational anomalies reported this period.,91.49
+2025-12-19,Iota Rubber Co.,Plastics,89.51,1,3,0,1590.92,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.26
+2026-01-18,Iota Rubber Co.,Plastics,93.85,5,1,2,1524.93,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,85.43
+2026-02-17,Iota Rubber Co.,Plastics,91.65,3,3,3,1794.92,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,81.9
+2026-03-19,Iota Rubber Co.,Plastics,91.67,4,2,2,1676.94,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,84.22
+2026-04-18,Iota Rubber Co.,Plastics,92.6,3,0,2,1274.04,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,89.31
+2026-05-18,Iota Rubber Co.,Plastics,92.85,4,1,2,1560.52,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,86.29
+2025-06-22,Upsilon Polymers,Plastics,92.92,5,0,0,3475.97,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,88.4
+2025-07-22,Upsilon Polymers,Plastics,95.47,0,1,0,3412.86,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,93.63
+2025-08-21,Upsilon Polymers,Plastics,91.76,5,2,2,3563.19,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,81.16
+2025-09-20,Upsilon Polymers,Plastics,93.96,3,1,3,3266.43,Normal sector operations. Steady demand.,No operational anomalies reported this period.,84.32
+2025-10-20,Upsilon Polymers,Plastics,97.62,5,2,3,3424.29,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,81.26
+2025-11-19,Upsilon Polymers,Plastics,94.95,5,2,2,3592.38,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,82.09
+2025-12-19,Upsilon Polymers,Plastics,93.19,2,2,2,3212.34,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,85.54
+2026-01-18,Upsilon Polymers,Plastics,91.58,0,0,2,3671.85,Normal sector operations. Steady demand.,No operational anomalies reported this period.,90.2
+2026-02-17,Upsilon Polymers,Plastics,91.57,0,4,3,3393.76,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,82.28
+2026-03-19,Upsilon Polymers,Plastics,96.14,4,1,2,3695.09,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,85.15
+2026-04-18,Upsilon Polymers,Plastics,99.44,0,3,2,3803.36,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.63
+2026-05-18,Upsilon Polymers,Plastics,91.32,1,1,2,3084.16,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,87.91
+2025-06-22,Epsilon Global Logistics,Logistics,94.27,3,2,1,2234.35,Normal sector operations. Steady demand.,No operational anomalies reported this period.,87.45
+2025-07-22,Epsilon Global Logistics,Logistics,97.8,5,0,1,2655.56,Normal sector operations. Steady demand.,No operational anomalies reported this period.,88.88
+2025-08-21,Epsilon Global Logistics,Logistics,97.13,2,1,2,2674.25,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.86
+2025-09-20,Epsilon Global Logistics,Logistics,94.15,5,3,2,2783.18,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,81.06
+2025-10-20,Epsilon Global Logistics,Logistics,91.74,0,1,1,2626.43,Normal sector operations. Steady demand.,No operational anomalies reported this period.,91.5
+2025-11-19,Epsilon Global Logistics,Logistics,92.96,3,4,2,2692.32,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,81.6
+2025-12-19,Epsilon Global Logistics,Logistics,95.44,1,4,2,2489.76,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.94
+2026-01-18,Epsilon Global Logistics,Logistics,94.31,4,0,0,2840.08,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,90.65
+2026-02-17,Epsilon Global Logistics,Logistics,94.0,2,0,0,3342.15,Normal sector operations. Steady demand.,No operational anomalies reported this period.,92.46
+2026-03-19,Epsilon Global Logistics,Logistics,94.41,4,2,0,4263.51,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,86.06
+2026-04-18,Epsilon Global Logistics,Logistics,97.03,4,2,0,4286.04,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.82
+2026-05-18,Epsilon Global Logistics,Logistics,94.59,4,4,0,3682.23,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,83.49
+2025-06-22,Zeta Fasteners,Logistics,93.49,0,1,3,1323.19,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.72
+2025-07-22,Zeta Fasteners,Logistics,91.94,0,0,0,1662.72,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,95.92
+2025-08-21,Zeta Fasteners,Logistics,90.71,5,4,3,1667.93,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,77.75
+2025-09-20,Zeta Fasteners,Logistics,85.59,2,2,3,1850.74,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,82.83
+2025-10-20,Zeta Fasteners,Logistics,92.16,4,0,3,1296.41,Normal sector operations. Steady demand.,No operational anomalies reported this period.,86.15
+2025-11-19,Zeta Fasteners,Logistics,91.77,5,0,0,1495.47,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,90.04
+2025-12-19,Zeta Fasteners,Logistics,93.39,5,3,1,1164.17,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.25
+2026-01-18,Zeta Fasteners,Logistics,92.51,0,4,2,1521.1,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,86.23
+2026-02-17,Zeta Fasteners,Logistics,96.96,4,4,0,1140.91,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,86.75
+2026-03-19,Zeta Fasteners,Logistics,93.72,2,2,3,2913.07,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Temporary forklift maintenance breakdown caused minor loading delay.,84.2
+2026-04-18,Zeta Fasteners,Logistics,93.11,3,2,1,3091.28,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,86.24
+2026-05-18,Zeta Fasteners,Logistics,88.37,1,2,3,2416.92,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.29
+2025-06-22,Rho Freight Systems,Logistics,89.54,3,2,3,1673.04,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,82.99
+2025-07-22,Rho Freight Systems,Logistics,94.66,4,1,0,1982.08,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,90.02
+2025-08-21,Rho Freight Systems,Logistics,88.63,2,4,1,1749.96,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,84.24
+2025-09-20,Rho Freight Systems,Logistics,89.98,5,4,0,2039.32,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,82.55
+2025-10-20,Rho Freight Systems,Logistics,96.55,4,0,0,1962.19,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,92.2
+2025-11-19,Rho Freight Systems,Logistics,91.75,1,0,2,1615.88,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,91.11
+2025-12-19,Rho Freight Systems,Logistics,92.27,1,1,2,1827.0,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,89.45
+2026-01-18,Rho Freight Systems,Logistics,90.61,2,3,2,2037.64,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,84.35
+2026-02-17,Rho Freight Systems,Logistics,91.39,3,4,3,1346.07,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,80.67
+2026-03-19,Rho Freight Systems,Logistics,92.91,5,1,3,2451.53,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,82.42
+2026-04-18,Rho Freight Systems,Logistics,87.66,3,0,0,3160.0,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Temporary forklift maintenance breakdown caused minor loading delay.,89.54
+2026-05-18,Rho Freight Systems,Logistics,88.21,4,0,2,2955.64,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Minor packaging cosmetic scuffs flagged at receiving dock.,85.11
+2025-06-22,Apex Supply Chain,Logistics,84.38,2,4,0,-8.72,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.52
+2025-07-22,Apex Supply Chain,Logistics,89.05,2,1,0,-329.37,Normal sector operations. Steady demand.,No operational anomalies reported this period.,93.04
+2025-08-21,Apex Supply Chain,Logistics,86.93,5,3,0,334.41,Normal sector operations. Steady demand.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,84.94
+2025-09-20,Apex Supply Chain,Logistics,90.32,3,0,3,-216.38,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.31
+2025-10-20,Apex Supply Chain,Logistics,86.61,1,1,2,-266.18,Normal sector operations. Steady demand.,No operational anomalies reported this period.,89.85
+2025-11-19,Apex Supply Chain,Logistics,89.88,3,1,2,-173.49,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.34
+2025-12-19,Apex Supply Chain,Logistics,89.39,2,2,2,-863.3,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.48
+2026-01-18,Apex Supply Chain,Logistics,82.07,4,2,2,92.1,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,82.93
+2026-02-17,Apex Supply Chain,Logistics,90.63,2,2,3,-78.71,Normal sector operations. Steady demand.,Temporary forklift maintenance breakdown caused minor loading delay.,86.27
+2026-03-19,Apex Supply Chain,Logistics,82.11,1,1,2,718.84,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Minor packaging cosmetic scuffs flagged at receiving dock.,87.51
+2026-04-18,Apex Supply Chain,Logistics,87.15,3,1,1,613.67,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Minor packaging cosmetic scuffs flagged at receiving dock.,88.53
+2026-05-18,Apex Supply Chain,Logistics,85.03,1,1,2,1303.7,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Temporary forklift maintenance breakdown caused minor loading delay.,87.81
+2025-06-22,Horizon Freight,Logistics,96.75,1,4,3,-1046.96,Normal sector operations. Steady demand.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,87.07
+2025-07-22,Horizon Freight,Logistics,96.06,0,1,2,-405.29,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,94.02
+2025-08-21,Horizon Freight,Logistics,94.4,4,0,2,-909.05,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,90.83
+2025-09-20,Horizon Freight,Logistics,94.06,3,1,1,-451.2,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,91.67
+2025-10-20,Horizon Freight,Logistics,92.28,2,1,3,-629.49,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.91
+2025-11-19,Horizon Freight,Logistics,93.61,1,0,0,11.75,Normal sector operations. Steady demand.,Minor packaging cosmetic scuffs flagged at receiving dock.,96.87
+2025-12-19,Horizon Freight,Logistics,98.16,4,1,1,-402.25,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,91.65
+2026-01-18,Horizon Freight,Logistics,91.38,2,1,3,-668.89,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.68
+2026-02-17,Horizon Freight,Logistics,91.12,4,0,1,-242.91,Normal sector operations. Steady demand.,Scheduled software update to supplier ERP caused an order confirmation delay.,90.98
+2026-03-19,Horizon Freight,Logistics,94.59,1,3,1,93.08,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,90.48
+2026-04-18,Horizon Freight,Logistics,93.07,3,0,2,1166.28,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,89.55
+2026-05-18,Horizon Freight,Logistics,93.31,5,4,3,970.54,Regional fuel surcharge index increases by 12.5% affecting trailing spot-market rates.,Minor packaging cosmetic scuffs flagged at receiving dock.,79.22
+2025-06-22,Delta Manufacturing,Packaging,87.3,2,0,1,-905.75,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,92.9
+2025-07-22,Delta Manufacturing,Packaging,81.55,1,1,0,-153.86,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,91.82
+2025-08-21,Delta Manufacturing,Packaging,86.23,0,4,2,-550.46,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,86.42
+2025-09-20,Delta Manufacturing,Packaging,83.79,1,4,3,-472.73,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Temporary forklift maintenance breakdown caused minor loading delay.,82.61
+2025-10-20,Delta Manufacturing,Packaging,85.01,2,2,0,-647.67,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,90.55
+2025-11-19,Delta Manufacturing,Packaging,87.44,0,3,1,-146.96,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,89.78
+2025-12-19,Delta Manufacturing,Packaging,87.82,4,0,1,-264.4,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,90.01
+2026-01-18,Delta Manufacturing,Packaging,89.17,0,4,1,-141.41,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,88.69
+2026-02-17,Delta Manufacturing,Packaging,82.65,5,4,2,331.79,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,78.46
+2026-03-19,Delta Manufacturing,Packaging,85.3,2,4,1,-496.21,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,85.49
+2026-04-18,Delta Manufacturing,Packaging,85.61,2,1,2,-649.09,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,88.73
+2026-05-18,Delta Manufacturing,Packaging,82.59,3,3,0,-25.79,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,86.4
+2025-06-22,Kappa Assembly,Packaging,89.19,0,3,0,1397.76,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,90.56
+2025-07-22,Kappa Assembly,Packaging,96.97,4,1,3,1337.33,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,85.95
+2025-08-21,Kappa Assembly,Packaging,91.65,1,2,2,1071.52,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.42
+2025-09-20,Kappa Assembly,Packaging,96.17,2,2,2,1797.11,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,87.85
+2025-10-20,Kappa Assembly,Packaging,97.45,4,4,3,1577.97,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,81.06
+2025-11-19,Kappa Assembly,Packaging,90.38,0,1,1,1953.36,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,91.76
+2025-12-19,Kappa Assembly,Packaging,95.11,0,0,2,1157.43,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,93.78
+2026-01-18,Kappa Assembly,Packaging,91.03,3,1,1,1507.4,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,88.8
+2026-02-17,Kappa Assembly,Packaging,94.3,0,0,3,1853.26,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Temporary forklift maintenance breakdown caused minor loading delay.,91.04
+2026-03-19,Kappa Assembly,Packaging,96.85,5,2,1,1718.8,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.34
+2026-04-18,Kappa Assembly,Packaging,94.02,4,4,2,1585.18,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,81.82
+2026-05-18,Kappa Assembly,Packaging,93.35,1,2,3,1751.79,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,86.45
+2025-06-22,Phi Container Corp.,Packaging,92.28,1,1,1,-1499.07,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,94.58
+2025-07-22,Phi Container Corp.,Packaging,94.07,5,4,3,-1259.97,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,81.68
+2025-08-21,Phi Container Corp.,Packaging,99.1,5,4,1,-865.65,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,86.4
+2025-09-20,Phi Container Corp.,Packaging,92.3,3,4,0,-971.86,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,88.66
+2025-10-20,Phi Container Corp.,Packaging,94.57,4,2,2,-821.92,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.59
+2025-11-19,Phi Container Corp.,Packaging,88.84,2,4,3,-1524.2,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,83.98
+2025-12-19,Phi Container Corp.,Packaging,94.59,4,3,0,-1135.34,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,89.91
+2026-01-18,Phi Container Corp.,Packaging,93.17,5,4,2,-790.48,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,82.74
+2026-02-17,Phi Container Corp.,Packaging,97.87,2,4,0,-900.86,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,91.46
+2026-03-19,Phi Container Corp.,Packaging,93.81,3,0,2,-1055.33,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,92.0
+2026-04-18,Phi Container Corp.,Packaging,92.05,4,0,0,-1432.1,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,94.25
+2026-05-18,Phi Container Corp.,Packaging,94.01,3,4,2,-1335.85,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,85.94
+2025-06-22,BoxCraft Solutions,Packaging,93.28,5,1,3,3070.93,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,81.91
+2025-07-22,BoxCraft Solutions,Packaging,94.28,1,4,1,3704.54,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,85.18
+2025-08-21,BoxCraft Solutions,Packaging,94.27,1,3,3,3347.99,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,83.53
+2025-09-20,BoxCraft Solutions,Packaging,93.44,5,1,0,3386.75,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.05
+2025-10-20,BoxCraft Solutions,Packaging,97.23,5,4,0,2888.55,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,83.88
+2025-11-19,BoxCraft Solutions,Packaging,94.64,1,3,2,3443.55,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Minor packaging cosmetic scuffs flagged at receiving dock.,85.35
+2025-12-19,BoxCraft Solutions,Packaging,96.09,5,0,1,3614.07,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Customs clearance inspection delay at port of entry. Resolved in 48 hours.,87.41
+2026-01-18,BoxCraft Solutions,Packaging,99.26,3,4,3,3099.04,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,81.28
+2026-02-17,BoxCraft Solutions,Packaging,98.12,1,1,1,3301.27,Corrugated board raw material prices stabilizing after paper mill supply corrections.,No operational anomalies reported this period.,91.53
+2026-03-19,BoxCraft Solutions,Packaging,95.9,2,4,0,3306.59,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Scheduled software update to supplier ERP caused an order confirmation delay.,86.66
+2026-04-18,BoxCraft Solutions,Packaging,91.65,1,3,1,3533.51,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Routine annual ISO-9001 facility quality audit completed with zero non-conformances.,86.16
+2026-05-18,BoxCraft Solutions,Packaging,93.65,4,4,2,2976.91,Corrugated board raw material prices stabilizing after paper mill supply corrections.,Temporary forklift maintenance breakdown caused minor loading delay.,80.32
