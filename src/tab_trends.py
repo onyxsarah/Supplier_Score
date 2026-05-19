@@ -162,14 +162,35 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     
     st.write("---")
     
-    # 4. Latest Snapshot Table
+    # --- 4. CLEANED LATEST SNAPSHOT RANKINGS TABLE ---
     latest_month = df["month"].max()
     st.write(f"### Current Rankings ({latest_month})")
     
-    comparison_df = df[df["month"] == latest_month][
-        ['supplier_name', 'category', 'base_score', 'supplier_commits_pct', 'past_due_asns', 'ppv_variance_usd']
-    ]
-    st.dataframe(comparison_df.set_index('supplier_name'), width="stretch")
+    # Build clean overview dataset sliced out by the maximum reporting interval
+    comparison_df = df[df["month"] == latest_month][[
+        'supplier_name', 'category', 'base_score', 'supplier_commits_pct', 'past_due_asns', 'ppv_variance_usd'
+    ]].rename(columns={
+        'supplier_name': 'Supplier Name',
+        'category': 'Category Sector',
+        'base_score': 'Composite Score',
+        'supplier_commits_pct': 'Commit Rate',
+        'past_due_asns': 'Past-Due ASNs',
+        'ppv_variance_usd': 'PPV Variance ($)'
+    }).sort_values(by="Composite Score", ascending=False)
+    
+    # Apply precise string formatting rules to clear raw metric float leaks
+    styled_comparison = (
+        comparison_df.style
+        .format({
+            "Composite Score": "{:.2f}",
+            "Commit Rate": "{:.2f}%",
+            "Past-Due ASNs": "{:.0f}",
+            "PPV Variance ($)": "${:,.2f}"
+        })
+    )
+    
+    # Render with a hidden row index column to drop numeric database offsets
+    st.dataframe(styled_comparison, use_container_width=True, hide_index=True)
     
     # Render the shared glossary component at the absolute bottom
     render_dashboard_glossary()

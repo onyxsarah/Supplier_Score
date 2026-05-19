@@ -136,26 +136,27 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
 
     st.write("---")
 
-    # --- BOTTOM SECTION: COMPLETE CHRONOLOGICAL AUDIT TRAIL ---
+# --- BOTTOM SECTION: COMPLETE CHRONOLOGICAL AUDIT TRAIL ---
     st.subheader("⏳ Complete 12-Month Historical Audit Ledger")
     st.write("Review all trailing data blocks saved into the central data store for this partner profile.")
     
     # Format dataframe columns to look presentation-ready
     audit_ledger = supplier_history.copy()
     audit_ledger = audit_ledger[[
-        "month", "base_score", "supplier_commits_pct", 
+        "month", "logging_time", "base_score", "supplier_commits_pct", 
         "past_due_asns", "lead_time_dev_days", "ppv_variance_usd", "historical_incident_log"
     ]].rename(columns={
-        "month": "Recording Period",
+        "month": "Recording Date",
+        "logging_time": "Logging Time",
         "base_score": "Composite Score",
         "supplier_commits_pct": "Commit Rate",
         "past_due_asns": "Past-Due ASNs",
         "lead_time_dev_days": "Lead Time Dev (Days)",
         "ppv_variance_usd": "PPV Variance ($)",
         "historical_incident_log": "Logged Incident Log Record"
-    }).set_index("Recording Period")
+    })
     
-    # Render with hidden index column to eliminate visual row numbering artifacts
+    # Hide the default dataframe index entirely for a clean tabular layout
     st.dataframe(audit_ledger, width='stretch', hide_index=True)
 
     # Render system glossary at the absolute baseline footer line

@@ -9,7 +9,7 @@ from src.tab_trends import render_trends_tab
 from src.tab_supplier_selection import render_supplier_selection_story
 
 st.set_page_config(page_title="MSI Supplier Demo", layout="wide")
-# 1. Add this CSS at the top of your script (or in your existing style block)
+
 st.markdown("""
     <style>
     /* Force columns to align their items to the center vertically */
