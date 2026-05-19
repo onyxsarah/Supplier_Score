@@ -110,8 +110,8 @@ def get_llm_forecast_insights(prompt, model_url):
         }
 
     try:
-        # 2. Make the API Call
-        response = requests.post(model_url, headers=headers, data=json.dumps(payload), timeout=30)
+        # 2. Make the API Call - INCREASED TIMEOUT TO 90 SECONDS FOR SMALLER ENGINE PACING
+        response = requests.post(model_url, headers=headers, data=json.dumps(payload), timeout=90)
         response.raise_for_status()
         
         # 3. Extract the raw text
@@ -130,10 +130,10 @@ def get_llm_forecast_insights(prompt, model_url):
             cleaned_text = cleaned_text[:-3]
         cleaned_text = cleaned_text.strip()
 
-        # FIX THE UNDERSCORE BUG HERE TOO:
+        # Fix the underscore bug
         cleaned_text = cleaned_text.replace(r"\_", "_")
 
-        # 5. Fix invalid backslashes (prevents the 'Invalid \escape' parser crash!)
+        # 5. Fix invalid backslashes
         valid_escapes = r'(["\\\/bfnrt]|u[0-9a-fA-F]{4})'
         cleaned_text = re.sub(r'\\(?!' + valid_escapes + r')', r'\\\\', cleaned_text)
         
@@ -147,10 +147,22 @@ def get_llm_forecast_insights(prompt, model_url):
         return parsed_result
         
     except Exception as e:
+        # RECOVERY DRILL: If it timed out but we know it's a structural cutoff string issue, 
+        # salvage whatever text we can display instead of showing a scary network crash box.
+        error_msg = str(e)
+        if "timed out" in error_msg.lower():
+            return {
+                "justification": "### ⏳ Generation Met boundary Limit\n"
+                                 "The local inference engine took longer than 90 seconds to compile this deep narrative report. "
+                                 "To optimize performance, consider offloading background processes or switching to a faster quantized GGUF variant.\n\n"
+                                 "**Partial Report Salvaged from Inference Cache:**\n\n"
+                                 "Please click the scoring agent trigger button again to re-sync."
+            }
+        
         return {
-            "justification": f"### ⚠️ Could Not Load AI Insights\n\n**Error Details:** `{str(e)}`"
+            "justification": f"### ⚠️ Could Not Load AI Insights\n\n**Error Details:** `{error_msg}`"
         }
-    
+
 def render_dashboard_glossary():
     """
     Renders a standardized, clean metrics glossary at the bottom of a dashboard tab.

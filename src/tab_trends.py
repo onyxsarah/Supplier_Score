@@ -24,7 +24,7 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     x_future = np.array([d.toordinal() for d in future_dates])
     
     x_all = np.concatenate([x_hist, x_future])
-    months_all = list(vendor_trend['month']) + [d.strftime('%Y-%m') for d in future_dates]
+    months_all = list(vendor_trend['month']) + [d.strftime('%Y-%m-%d') for d in future_dates]
 
     def compute_wh_bounds(x_history, y_history, x_target):
         # 1. Fit linear regression
@@ -49,12 +49,10 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
         se_fit = s_e * np.sqrt(1/n + ((x_target - x_mean)**2) / ssx) if ssx > 0 else np.zeros_like(x_target)
         
         # 5. Amplify future uncertainty to make the curve visually pronounced
-        # We apply an exponential growth factor to the standard error for points past the historical data
         amplified_se = np.copy(se_fit)
         for i in range(len(x_target)):
             if i >= n: # If it's a forecasted month
                 months_out = i - n + 1
-                # Compounding expansion factor (1.0 for first, 1.6 for second, 2.5 for third)
                 amplified_se[i] = se_fit[i] * (1.35 ** months_out)
         
         lower_bound = y_fit_target - W * amplified_se
@@ -98,6 +96,15 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     if st.button("Generate AI Trend & Forecast Insights"):
         with st.spinner("Analyzing historical patterns and math projections..."):
             
+            # Extract category peer context for competitive cross-evaluation
+            current_category = vendor_trend["category"].iloc[0]
+            latest_month_str = df["month"].max()
+            category_peers = df[(df["category"] == current_category) & (df["month"] == latest_month_str)]
+            
+            peers_summary = ""
+            for _, row in category_peers.iterrows():
+                peers_summary += f"- {row['supplier_name']}: Current Score={row['base_score']}/100, PPV Variance=${row['ppv_variance_usd']:,}\n"
+            
             # Prepare past 6 months to string
             recent_history = vendor_trend.tail(6)[
                 ['month', 'base_score', 'supplier_commits_pct', 'ppv_variance_usd']
@@ -108,31 +115,37 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
                 ['month', 'base_score', 'supplier_commits_pct', 'ppv_variance_usd']
             ].to_string(index=False)
             
-            # 1. Update the prompt to strictly enforce the JSON structure we want to parse
+            # ENHANCED PROMPT: Transmits category context and enforces strict cross-supplier analysis rules
             trend_prompt = f"""
-            You are a supply chain forecasting agent. Review the performance history and 3-month statistical projection for {selected_supplier}.
+            You are an expert supply chain risk mitigation agent. Review the performance history and 3-month statistical projection for {selected_supplier}.
             
-            ACTUAL 6-MONTH HISTORY:
+            ACTUAL 6-MONTH PERFORMANCE HISTORY FOR {selected_supplier}:
             {recent_history}
             
-            STATISTICAL 3-MONTH PROJECTION:
+            STATISTICAL 3-MONTH PROJECTION FOR {selected_supplier}:
             {future_projection}
+            
+            CURRENT COMPETITIVE STANDINGS FOR THE "{current_category.upper()}" SECTOR PEER GROUP (As of {latest_month_str}):
+            {peers_summary}
             
             TASK:
             1. Evaluate if the statistical forecast makes sense based on historical trend acceleration/deceleration.
-            2. Identify risk areas (e.g., if Supplier Commitment rates are projected to slide or Purchase Price Variance costs are climbing/becoming more negative).
-            3. Act as a predictive partner: Provide 2 concrete mitigation strategies we should initiate with {selected_supplier} before these projected dips occur next quarter.
+            2. Identify specific risk boundaries (e.g., sliding commitment rates or spikes in purchase price variance cost structures).
+            3. Act as a predictive sourcing strategist: Provide 2 highly concrete mitigation strategies. 
+            
+            CRITICAL EVALUATION GUARDRAILS:
+            - NEVER use generic textbook advice like "diversify your supplier base" or "negotiate better pricing structures."
+            - Look directly at the COMPETITIVE PEER STANDINGS matrix provided above. If {selected_supplier} is trending down or experiencing a critical cost deviation, cross-examine their local category peers. Explicitly name which alternative competitor (e.g., Omicron Circuits, Lambda Micro, etc.) possesses the healthy baseline score or favorable PPV position to safely absorb a tactical volume pivot next quarter.
 
             OUTPUT FORMAT:
             You must return your response strictly as a JSON object with a single key "justification". Do not include any markdown styling, code blocks, or extra text in the raw response.
             
             Example format:
             {{
-                "justification": "### 1. Forecast Evaluation\\nYour text...\\n\\n### 2. Key Risk Areas\\nYour text...\\n\\n### 3. Mitigation Strategies\\n* Strategy 1\\n* Strategy 2"
+                "justification": "### 1. Forecast Evaluation\\nYour text...\\n\\n### 2. Key Risk Areas\\nYour text...\\n\\n### 3. Tactical Mitigation Pathways\\n* Strategy 1\\n* Strategy 2"
             }}
             """
             
-            # 2. Call get_llm_forecast_insights with exactly 2 arguments: the compiled prompt and the URL
             insights = get_llm_forecast_insights(
                 trend_prompt, 
                 selected_model_url
@@ -140,13 +153,11 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
             
             st.markdown("### 🤖 AI Forecast & Mitigation Strategies")
             
-            # 3. Safely display the parsed output or fall back gracefully
             if isinstance(insights, dict) and "justification" in insights:
                 st.write(insights["justification"])
             elif isinstance(insights, dict) and "error" in insights:
                 st.error(insights["error"])
             else:
-                # Fallback if the parser had to return raw text
                 st.write(insights)
     
     st.write("---")

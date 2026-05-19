@@ -16,7 +16,7 @@ def safe_parse_json(output):
             return json.loads(cleaned)
         except json.JSONDecodeError:
             try:
-                sanitized = re.sub(r'(?<!\\)\\(?!["\\/bfnrtu])', r'\\\\', cleaned)
+                sanitized = re.sub(r'(?<!\\)\Hex(?!["\\/bfnrtu])', r'\\\\', cleaned)
                 return json.loads(sanitized)
             except json.JSONDecodeError:
                 return {"justification": output}
@@ -45,11 +45,21 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
         # Calculate trailing momentum change vs prior period
         prior_score = supplier_history.iloc[-2]["base_score"] if len(supplier_history) > 1 else actual_score
         score_delta = round(actual_score - prior_score, 2)
-        st.metric(label="Score Momentum", value=f"{score_delta} pts", delta=score_delta)
+        
+        # --- DYNAMIC 3% THRESHOLD GATE ---
+        # Turn indicator gray if score delta is within the 3-point dead-band
+        score_color_mode = "off" if abs(score_delta) <= 3.0 else "normal"
+        
+        st.metric(
+            label="Score Momentum", 
+            value=f"{score_delta} pts", 
+            delta=f"{score_delta} pts",
+            delta_color=score_color_mode
+        )
     with m_col3:
         st.metric(label="Order Confirmation Rate", value=f"{actual_commits}%")
     with m_col4:
-        st.metric(label="Financial Variance (PPV)", value=f"${actual_ppv:,}")
+        st.metric(label="Financial Variance (PPV)", value=f"${actual_ppv:,.2f}")
 
     st.write("---")
 
@@ -145,7 +155,8 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
         "historical_incident_log": "Logged Incident Log Record"
     }).set_index("Recording Period")
     
-    st.dataframe(audit_ledger, use_container_width=True)
+    # Render with hidden index column to eliminate visual row numbering artifacts
+    st.dataframe(audit_ledger, width='stretch', hide_index=True)
 
     # Render system glossary at the absolute baseline footer line
     render_dashboard_glossary()

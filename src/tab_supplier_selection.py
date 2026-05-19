@@ -54,20 +54,78 @@ def render_supplier_selection_story(df, selected_category):
 
     with col2:
         st.markdown("### 📊 Selection Context")
+        
+        # --- DYNAMIC THRESHOLD COLOR LOGIC ---
+        # 1. Performance Score Variance Calculation
+        score_avg = cat_df['base_score'].mean()
+        score_diff = champion['base_score'] - score_avg
+        # Check if variance is within the 3-point dead-band threshold
+        score_color_mode = "off" if abs(score_diff) <= 3.0 else "normal"
+        
         st.metric(
             label="Category Top Performance", 
             value=f"{champion['base_score']}/100", 
-            delta=f"{round(champion['base_score'] - cat_df['base_score'].mean(), 1)} above avg"
+            delta=f"{round(score_diff, 1)}% vs avg",
+            delta_color=score_color_mode
         )
+        
+        # 2. Delivery Standard Variance Calculation
+        commits_avg = cat_df['supplier_commits_pct'].mean()
+        commits_diff = champion['supplier_commits_pct'] - commits_avg
+        # Check if percentage deviation is within the 3% dead-band threshold
+        commits_color_mode = "off" if abs(commits_diff) <= 3.0 else "normal"
+
         st.metric(
             label="Category Delivery Standard", 
             value=f"{champion['supplier_commits_pct']}% Commits",
-            delta=f"{round(champion['supplier_commits_pct'] - cat_df['supplier_commits_pct'].mean(), 1)}% vs avg"
+            delta=f"{round(commits_diff, 1)}% vs avg",
+            delta_color=commits_color_mode
         )
 
     st.write("---")
 
-    # --- SECTION B: THE RADAR GRAPH (MIDDLE) ---
+# --- SECTION B: THE DATA TABLE (BOTTOM) ---
+    st.write("### 📋 Current Category Overview Table")
+    
+    # 1. Build, SORT BY BASE_SCORE (Descending), and rename columns
+    display_df = (
+        cat_df.sort_values(by="base_score", ascending=False)
+        .set_index("supplier_name")[
+            ["base_score", "supplier_commits_pct", "lead_time_dev_days", "ppv_variance_usd"]
+        ].rename(columns={
+            "base_score": "Composite Performance Score",
+            "supplier_commits_pct": "Supplier Commitments (%)",
+            "lead_time_dev_days": "Lead Time Deviation (Days)",
+            "ppv_variance_usd": "Purchase Price Variance ($)"
+        })
+    )
+    
+    # 2. Fix the index header name from 'supplier_name' to 'Supplier Name'
+    display_df = display_df.rename_axis("Supplier Name")
+
+    # 3. Define the row-highlighting function
+    def highlight_max_row(row):
+        max_score = display_df["Composite Performance Score"].max()
+        if row["Composite Performance Score"] == max_score:
+            return ['background-color: rgba(46, 204, 113, 0.2); color: white;'] * len(row)
+        return [''] * len(row)
+
+    # 4. Apply the style engine and formatting rules
+    styled_df = (
+        display_df.style
+        .apply(highlight_max_row, axis=1)
+        .format({
+            "Composite Performance Score": "{:.2f}",
+            "Supplier Commitments (%)": "{:.2f}%",
+            "Lead Time Deviation (Days)": "{:.0f}",
+            "Purchase Price Variance ($)": "${:,.2f}"
+        })
+    )
+
+    # Pass the sorted and styled object directly to st.dataframe
+    st.dataframe(styled_df, width='stretch', hide_index=False)
+    
+    # --- SECTION C: THE RADAR GRAPH (MIDDLE) ---
     st.write("### 🕸️ Competitive Vector Analysis")
     
     # NORMALIZATION LOGIC: Transform raw metrics into 0-100 scores for the radar axes
@@ -119,7 +177,8 @@ def render_supplier_selection_story(df, selected_category):
         polar=dict(
             radialaxis=dict(
                 visible=True,
-                range=[0, 100]
+                range=[0, 100],
+                showticklabels=False
             )
         ),
         showlegend=True,
@@ -131,18 +190,6 @@ def render_supplier_selection_story(df, selected_category):
     st.caption("💡 *Note: All metrics normalized to a 0-100 scale. A larger shaded footprint indicates superior performance across multiple operations.*")
 
     st.write("---")
-
-    # --- SECTION C: THE DATA TABLE (BOTTOM) ---
-    st.write("### 📋 Current Category Overview Table")
-    display_df = cat_df.set_index("supplier_name")[
-        ["base_score", "supplier_commits_pct", "lead_time_dev_days", "ppv_variance_usd"]
-    ].rename(columns={
-        "base_score": "Composite Performance Score",
-        "supplier_commits_pct": "Supplier Commitments (%)",
-        "lead_time_dev_days": "Lead Time Deviation (Days)",
-        "ppv_variance_usd": "Purchase Price Variance ($)"
-    })
-    st.dataframe(display_df, width="stretch")
     
     # Render the system glossary right at the footer line
     render_dashboard_glossary()
