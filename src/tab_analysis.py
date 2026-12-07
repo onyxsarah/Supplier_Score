@@ -59,7 +59,7 @@ def render_analysis_tab(df, selected_supplier, selected_model_url):
     with m_col3:
         st.metric(label="Order Confirmation Rate", value=f"{actual_commits}%")
     with m_col4:
-        st.metric(label="Financial Variance (PPV)", value=f"${actual_ppv:,.2f}")
+        st.metric(label="Financial Variance (PPV)", value=(f"-${abs(actual_ppv):,.2f}" if actual_ppv < 0 else f"${actual_ppv:,.2f}"))
 
     st.write("---")
 

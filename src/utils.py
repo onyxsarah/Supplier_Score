@@ -5,7 +5,7 @@ import json
 import re
 
 @st.cache_data
-def load_msi_data():
+def load_supplier_data():
     return pd.read_csv("supplier_timeseries_data.csv")
 
 def get_llm_score(supplier_name, performance_score, news_event, model_url):
@@ -182,12 +182,12 @@ def render_dashboard_glossary():
           
         * **Purchase Price Variance**
           Measures procurement cost stability by tracking the financial difference between the actual price paid for inventory and its budgeted standard cost:
-          $$\\text{Purchase Price Variance} = (\\text{Standard Price} - \\text{Actual Price}) \\times \\text{Quantity Purchased}$$
-          * **Negative Variance:** Indicates the actual price paid was *higher* than standard budget baseline thresholds, showing an unfavorable cost overrun.
-          * **Positive Variance:** Indicates procurement savings where parts were secured below standard budgeted costs.
+          $$\\text{Purchase Price Variance} = (\\text{Actual Price} - \\text{Standard Price}) \\times \\text{Quantity Purchased}$$
+          * **Positive Variance:** Indicates the actual price paid was *higher* than the standard cost, an unfavorable overrun. The composite score penalizes it.
+          * **Negative Variance:** Indicates procurement savings, where parts were bought below standard cost.
           
         ### Statistical Forecasting Models
         
-        * **Advanced Forecasting & Confidence Intervals**
-          The shaded areas represent a **Working-Hotelling 95% Confidence Band**. This visualizes the statistical boundaries of where the trend line is mathematically expected to fall. The expanding 'trumpet' shape highlights compounding uncertainty further into the future.
+        * **Trend Forecast & Prediction Intervals**
+          The shaded areas are **95% prediction intervals** from a linear trend fit: the range where a single future month's value is likely to land. They widen the further the forecast reaches past the historical data. A straight-line trend is a simple baseline, not a causal model.
         """)

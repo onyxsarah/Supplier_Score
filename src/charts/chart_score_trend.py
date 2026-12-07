@@ -20,7 +20,7 @@ def generate_score_trend_chart(vendor_trend, future_df, months_all, score_upper,
         line=dict(color='rgba(255,255,255,0)'),
         hoverinfo="skip",
         showlegend=False,
-        name="Performance Score 95% Confidence Interval"
+        name="Performance Score 95% Prediction Interval"
     ))
 
     # 2. Actual Performance Score (Solid Line)

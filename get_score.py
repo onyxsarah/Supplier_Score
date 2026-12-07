@@ -3,12 +3,11 @@
 import streamlit as st
 import pandas as pd
 import base64
-from src.utils import load_msi_data
 from src.tab_analysis import render_analysis_tab
 from src.tab_trends import render_trends_tab
 from src.tab_supplier_selection import render_supplier_selection_story
 
-st.set_page_config(page_title="MSI Supplier Demo", layout="wide")
+st.set_page_config(page_title="Supplier Scoring Agent", layout="wide")
 
 st.markdown("""
     <style>
@@ -36,16 +35,7 @@ st.markdown("""
 header_container = st.container()
 
 with header_container:
-    # A 4:1 ratio is usually the sweet spot for a long title + logo
-    col_title, col_logo = st.columns([4, 1])
-
-    with col_title:
-        # Use st.markdown with a custom h2 tag for even tighter vertical control
-        st.markdown("<h2 style='margin:0;'>Supply Chain Demo: Supplier Scoring Agent</h2>", unsafe_allow_html=True)
-
-    with col_logo:
-        # Now use the encoded SVG as the image source
-        st.image('msi_logo.png', width=100)
+    st.markdown("<h2 style='margin:0;'>Supply Chain Demo: Supplier Scoring Agent</h2>", unsafe_allow_html=True)
 
 # 2. Load the Data
 @st.cache_data

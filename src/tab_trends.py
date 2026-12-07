@@ -15,7 +15,7 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     vendor_trend = df[df["supplier_name"] == selected_supplier].sort_values("month").copy()
     vendor_trend['month_dt'] = pd.to_datetime(vendor_trend['month'])
     
-    # --- 1. ADVANCED FORECASTING & WORKING-HOTELLING BAND ENGINE ---
+    # --- 1. LINEAR TREND FORECAST WITH 95% PREDICTION INTERVALS ---
     x_hist = np.array([d.toordinal() for d in vendor_trend['month_dt']])
     n = len(x_hist)
     
@@ -26,44 +26,53 @@ def render_trends_tab(df, selected_supplier, selected_model_url):
     x_all = np.concatenate([x_hist, x_future])
     months_all = list(vendor_trend['month']) + [d.strftime('%Y-%m-%d') for d in future_dates]
 
-    def compute_wh_bounds(x_history, y_history, x_target):
+    # Two-sided 95% t critical values by degrees of freedom (avoids a scipy dependency).
+    T_CRIT_95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365,
+                 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145,
+                 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+                 25: 2.060, 30: 2.042, 40: 2.021, 60: 2.000, 120: 1.980}
+
+    def t_crit_95(dof):
+        if dof <= 0:
+            return 0.0
+        eligible = [k for k in T_CRIT_95 if k <= dof]
+        return T_CRIT_95[max(eligible)] if eligible else T_CRIT_95[1]
+
+    def compute_prediction_bounds(x_history, y_history, x_target):
+        """Linear trend with a 95% prediction interval for individual future months.
+
+        A prediction interval (not a confidence band on the mean) is the honest range
+        for where a single future month's value is likely to land.
+        """
         # 1. Fit linear regression
         slope, intercept = np.polyfit(x_history, y_history, 1)
         y_fit_hist = slope * x_history + intercept
         y_fit_target = slope * x_target + intercept
-        
-        # 2. Standard error of regression
+
+        # 2. Residual standard error
         residuals = y_history - y_fit_hist
         dof = n - 2
         s_e = np.sqrt(np.sum(residuals**2) / dof) if dof > 0 else 0.0
-        
-        # 3. Leverage calculations
+
+        # 3. Prediction standard error: includes the "+1" for a new observation's own noise,
+        #    and widens naturally with distance from the center of the history.
         x_mean = np.mean(x_history)
         ssx = np.sum((x_history - x_mean)**2)
-        
-        # 4. Working-Hotelling Critical Value
-        f_crit = 4.25 if n < 15 else 3.84
-        W = np.sqrt(2 * f_crit)
-        
-        # Calculate base standard error of fit for all target points
-        se_fit = s_e * np.sqrt(1/n + ((x_target - x_mean)**2) / ssx) if ssx > 0 else np.zeros_like(x_target)
-        
-        # 5. Amplify future uncertainty to make the curve visually pronounced
-        amplified_se = np.copy(se_fit)
-        for i in range(len(x_target)):
-            if i >= n: # If it's a forecasted month
-                months_out = i - n + 1
-                amplified_se[i] = se_fit[i] * (1.35 ** months_out)
-        
-        lower_bound = y_fit_target - W * amplified_se
-        upper_bound = y_fit_target + W * amplified_se
-        
+        if ssx > 0:
+            se_pred = s_e * np.sqrt(1 + 1/n + ((x_target - x_mean)**2) / ssx)
+        else:
+            se_pred = np.zeros_like(x_target, dtype=float)
+
+        margin = t_crit_95(dof) * se_pred
+        lower_bound = y_fit_target - margin
+        upper_bound = y_fit_target + margin
+
         return y_fit_target, lower_bound, upper_bound
 
     # Calculate math data
-    score_fit, score_lower, score_upper = compute_wh_bounds(x_hist, vendor_trend['base_score'].values, x_all)
-    commits_fit, commits_lower, commits_upper = compute_wh_bounds(x_hist, vendor_trend['supplier_commits_pct'].values, x_all)
-    ppv_fit, ppv_lower, ppv_upper = compute_wh_bounds(x_hist, vendor_trend['ppv_variance_usd'].values, x_all)
+    score_fit, score_lower, score_upper = compute_prediction_bounds(x_hist, vendor_trend['base_score'].values, x_all)
+    commits_fit, commits_lower, commits_upper = compute_prediction_bounds(x_hist, vendor_trend['supplier_commits_pct'].values, x_all)
+    ppv_fit, ppv_lower, ppv_upper = compute_prediction_bounds(x_hist, vendor_trend['ppv_variance_usd'].values, x_all)
 
     future_df = pd.DataFrame({
         'month': [d.strftime('%Y-%m') for d in future_dates],

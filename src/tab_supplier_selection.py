@@ -3,6 +3,15 @@ import pandas as pd
 import plotly.graph_objects as go
 from src.utils import render_dashboard_glossary
 
+def _usd(x):
+    """Format dollars with the sign before the symbol, e.g. -$450.78."""
+    return f"-${abs(x):,.2f}" if x < 0 else f"${x:,.2f}"
+
+
+def _days(x):
+    return f"{x:g} day" if x == 1 else f"{x:g} days"
+
+
 def render_supplier_selection_story(df, selected_category):
     st.markdown(f"## 🏆 Strategic Sourcing Selection: {selected_category}")
     st.write("An automated evaluation of operational reliability and cost control to identify our optimal sourcing partner.")
@@ -17,7 +26,8 @@ def render_supplier_selection_story(df, selected_category):
 
     # 2. Identify leaders based on specific procurement goals
     champion = cat_df.sort_values(by="base_score", ascending=False).iloc[0]
-    cost_leader = cat_df.sort_values(by="ppv_variance_usd", ascending=False).iloc[0] 
+    # PPV = actual price minus standard price, so the lowest (most negative) value is the most favorable.
+    cost_leader = cat_df.sort_values(by="ppv_variance_usd", ascending=True).iloc[0]
     delivery_leader = cat_df.sort_values(by="supplier_commits_pct", ascending=False).iloc[0]
     
     # --- SECTION A: RECOMMENDATION & SCORES AT THE TOP ---
@@ -26,30 +36,64 @@ def render_supplier_selection_story(df, selected_category):
     with col1:
         st.markdown(f"### 🎯 Recommended Sourcing Champion: **{champion['supplier_name']}**")
         
-        # Build the clean justification string base without triple-quote indentation traps
-        justification_text = (
-            f"**Why select {champion['supplier_name']}?**\n\n"
-            f"* **Operational Reliability:** Out of all active suppliers in the *{selected_category}* sector, "
-            f"{champion['supplier_name']} holds the highest composite metric health rating of **{champion['base_score']}/100**.\n"
-            f"* **Capacity Commitments:** They are currently confirming **{champion['supplier_commits_pct']}%** of our material orders, "
-            f"ensuring minimal downstream material shortages.\n"
-            f"* **Delivery Predictability:** Their Lead Time Deviation is restricted to just **{champion['lead_time_dev_days']} days**, "
-            f"minimizing warehouse labor bottlenecks and loading dock disruptions compared to alternative vendors.\n"
-        )
-        
-        # Append the dynamic trade-off narrative with crisp line separation
-        if champion['supplier_name'] == cost_leader['supplier_name']:
-            justification_text += (
-                f"* **Cost Advantage:** They are also leading the category in cost containment, "
-                f"maintaining a Purchase Price Variance of **${champion['ppv_variance_usd']:,}** relative to standard budget expectations."
+        # Build the justification from the data itself, so every claim matches the table below.
+        name = champion['supplier_name']
+        commits_avg = cat_df['supplier_commits_pct'].mean()
+        lt_avg = cat_df['lead_time_dev_days'].mean()
+        lt_best = cat_df.sort_values(by="lead_time_dev_days", ascending=True).iloc[0]
+
+        lines = [
+            f"**Why select {name}?**\n",
+            f"* **Overall Health:** {name} has the highest composite score in the *{selected_category}* "
+            f"category at **{champion['base_score']}/100**.",
+        ]
+
+        # Commitments: state where the champion sits relative to the category, good or bad
+        if champion['supplier_commits_pct'] >= commits_avg:
+            lines.append(
+                f"* **Order Commitments:** Confirms **{champion['supplier_commits_pct']}%** of orders, "
+                f"above the category average of {commits_avg:.1f}%."
             )
         else:
-            justification_text += (
-                f"* **The Financial Trade-off:** While **{cost_leader['supplier_name']}** offers a slight financial variance advantage "
-                f"(**${cost_leader['ppv_variance_usd']:,}**), `{champion['supplier_name']}` is the recommended partner because their "
-                f"superior delivery predictability mitigates the higher hidden costs of factory line shortages."
+            lines.append(
+                f"* **Watch Item, Order Commitments:** Confirms **{champion['supplier_commits_pct']}%** of orders, "
+                f"below the category average of {commits_avg:.1f}% "
+                f"({delivery_leader['supplier_name']} leads at {delivery_leader['supplier_commits_pct']}%)."
             )
-            
+
+        # Lead time: only call it a strength when it actually is one
+        if champion['supplier_name'] == lt_best['supplier_name']:
+            lines.append(
+                f"* **Delivery Predictability:** Lowest lead-time deviation in the category "
+                f"(**{_days(champion['lead_time_dev_days'])}**)."
+            )
+        elif champion['lead_time_dev_days'] <= lt_avg:
+            lines.append(
+                f"* **Delivery Predictability:** Lead-time deviation of **{_days(champion['lead_time_dev_days'])}**, "
+                f"better than the category average of {lt_avg:.1f} days."
+            )
+        else:
+            lines.append(
+                f"* **Watch Item, Lead Time:** Deviation of **{_days(champion['lead_time_dev_days'])}** is above the "
+                f"category average of {lt_avg:.1f} days ({lt_best['supplier_name']} is lowest at "
+                f"{_days(lt_best['lead_time_dev_days'])})."
+            )
+
+        # Cost: name the trade-off plainly
+        if champion['supplier_name'] == cost_leader['supplier_name']:
+            lines.append(
+                f"* **Cost Control:** Also has the most favorable (lowest) Purchase Price Variance in the category "
+                f"(**{_usd(champion['ppv_variance_usd'])}**)."
+            )
+        else:
+            lines.append(
+                f"* **Cost Trade-off:** {cost_leader['supplier_name']} has the most favorable (lowest) Purchase Price Variance "
+                f"(**{_usd(cost_leader['ppv_variance_usd'])}** vs. {_usd(champion['ppv_variance_usd'])}). "
+                f"The recommendation favors {name}'s overall score; a buyer should weigh that cost gap."
+            )
+
+        justification_text = "\n".join(lines)
+
         st.info(justification_text)
 
     with col2:
@@ -65,7 +109,7 @@ def render_supplier_selection_story(df, selected_category):
         st.metric(
             label="Category Top Performance", 
             value=f"{champion['base_score']}/100", 
-            delta=f"{round(score_diff, 1)}% vs avg",
+            delta=f"{round(score_diff, 1)} pts vs avg",
             delta_color=score_color_mode
         )
         
@@ -78,7 +122,7 @@ def render_supplier_selection_story(df, selected_category):
         st.metric(
             label="Category Delivery Standard", 
             value=f"{champion['supplier_commits_pct']}% Commits",
-            delta=f"{round(commits_diff, 1)}% vs avg",
+            delta=f"{round(commits_diff, 1)} pp vs avg",
             delta_color=commits_color_mode
         )
 

@@ -18,7 +18,7 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
     ppv_f_upper = list(ppv_upper[n_hist - 1:])
     ppv_f_lower = list(ppv_lower[n_hist - 1:])
 
-    # 1. Supplier Commitments Confidence Band (Left Axis - Enhanced Opacity, Forecast Only)
+    # 1. Supplier Commitments Prediction Interval (Left Axis - Enhanced Opacity, Forecast Only)
     fig.add_trace(
         go.Scatter(
             x=forecast_months + forecast_months[::-1],
@@ -28,12 +28,12 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
             line=dict(color='rgba(255,255,255,0)'),
             hoverinfo="skip",
             showlegend=False,
-            name="Supplier Commitments 95% Confidence Interval"
+            name="Supplier Commitments 95% Prediction Interval"
         ),
         secondary_y=False,
     )
 
-    # 2. Purchase Price Variance Confidence Band (Mapped to Right Axis, Forecast Only)
+    # 2. Purchase Price Variance Prediction Interval (Mapped to Right Axis, Forecast Only)
     fig.add_trace(
         go.Scatter(
             x=forecast_months + forecast_months[::-1],
@@ -43,7 +43,7 @@ def generate_metric_drift_chart(vendor_trend, future_df, months_all, commits_upp
             line=dict(color='rgba(255,255,255,0)'),
             hoverinfo="skip",
             showlegend=False,
-            name="Purchase Price Variance 95% Confidence Interval"
+            name="Purchase Price Variance 95% Prediction Interval"
         ),
         secondary_y=True,
     )
